@@ -3,7 +3,7 @@ import { computed } from 'vue'
 import { useRentStore } from '@/store/rentStore'
 import StatCard from '@/components/StatCard.vue'
 
-// Import Chart.js
+
 import { Doughnut, Bar } from 'vue-chartjs'
 import { Chart as ChartJS, ArcElement, Tooltip, Legend, CategoryScale, LinearScale, BarElement } from 'chart.js'
 
@@ -11,7 +11,7 @@ ChartJS.register(ArcElement, Tooltip, Legend, CategoryScale, LinearScale, BarEle
 
 const rentStore = useRentStore()
 
-// 1. Calculate Occupancy Stats
+
 const totalUnitsCount = computed(() => rentStore.units.length)
 const occupiedUnitsCount = computed(() => rentStore.units.filter(u => u.status === 'Occupied').length)
 const vacantUnitsCount = computed(() => rentStore.units.filter(u => u.status === 'Vacant').length)
@@ -20,7 +20,7 @@ const occupancyRate = computed(() => {
   return Math.round((occupiedUnitsCount.value / totalUnitsCount.value) * 100) + '%'
 })
 
-// 2. Billing Stats
+
 const totalBilled = computed(() => rentStore.payments.reduce((sum, p) => sum + p.amount, 0))
 const totalCollected = computed(() => rentStore.payments.filter(p => p.status === 'Paid').reduce((sum, p) => sum + p.amount, 0))
 const collectionEfficiency = computed(() => {
@@ -28,10 +28,10 @@ const collectionEfficiency = computed(() => {
   return Math.round((totalCollected.value / totalBilled.value) * 100) + '%'
 })
 
-// 3. Maintenance Load
+
 const openTicketsCount = computed(() => rentStore.maintenance.filter(m => m.status !== 'Resolved').length)
 
-// Format currency helper
+
 const formatRent = (val) => {
   return new Intl.NumberFormat('bn-BD', { style: 'currency', currency: 'BDT', maximumFractionDigits: 0 })
     .format(val)
@@ -39,7 +39,7 @@ const formatRent = (val) => {
     .trim()
 }
 
-// Occupancy Doughnut Data
+
 const occupancyChartData = computed(() => ({
   labels: ['Occupied', 'Vacant'],
   datasets: [
@@ -65,7 +65,7 @@ const doughnutOptions = {
   }
 }
 
-// Collection Stats Bar Chart
+
 const collectionChartData = computed(() => ({
   labels: ['Total Invoiced', 'Total Collected', 'Outstanding Due'],
   datasets: [
@@ -111,13 +111,13 @@ const barOptions = {
 
 <template>
   <div class="admin-reports-view">
-    <!-- Header -->
+    
     <div class="mb-4 text-start">
       <h3 class="fw-bold text-dark mb-1">Analytical Reports</h3>
       <p class="text-muted small mb-0">Financial collections efficiencies, building occupancy distributions, and service load matrices.</p>
     </div>
 
-    <!-- Stat row -->
+    
     <div class="row g-4 mb-4">
       <div class="col-12 col-md-4">
         <StatCard 
@@ -154,9 +154,9 @@ const barOptions = {
       </div>
     </div>
 
-    <!-- Charts Row -->
+    
     <div class="row g-4 text-start">
-      <!-- Finance bar chart -->
+      
       <div class="col-12 col-lg-7">
         <div class="card border-0 shadow-sm rounded-4 p-4 bg-white">
           <h5 class="fw-bold text-dark mb-1">Financial Reconciliation Efficiency</h5>
@@ -167,7 +167,7 @@ const barOptions = {
         </div>
       </div>
 
-      <!-- Occupancy doughnut -->
+      
       <div class="col-12 col-lg-5">
         <div class="card border-0 shadow-sm rounded-4 p-4 bg-white">
           <h5 class="fw-bold text-dark mb-1">Flat Occupancy Breakdown</h5>

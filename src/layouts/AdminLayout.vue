@@ -13,7 +13,7 @@ const isSidebarCollapsed = ref(false)
 
 const currentUser = computed(() => authStore.currentUser)
 
-// Get unread notifications
+
 const unreadNotifications = computed(() => {
   return rentStore.notifications.filter(n => !n.read)
 })
@@ -36,12 +36,12 @@ const markAllNotificationsAsRead = () => {
 
 <template>
   <div class="portal-wrapper">
-    <!-- Sidebar -->
+    
     <Sidebar role="admin" :collapsed="isSidebarCollapsed" />
 
-    <!-- Main Content Panel -->
+    
     <div class="portal-content">
-      <!-- Header -->
+      
       <header class="portal-header shadow-sm bg-white">
         <div class="d-flex align-items-center">
           <button @click="toggleSidebar" class="btn btn-link text-dark p-0 me-3 fs-4" id="sidebarToggle">
@@ -53,7 +53,7 @@ const markAllNotificationsAsRead = () => {
         </div>
 
         <div class="d-flex align-items-center gap-3">
-          <!-- Live Notifications Dropdown -->
+          
           <div class="dropdown">
             <button class="btn btn-light rounded-circle position-relative p-2" type="button" data-bs-toggle="dropdown" aria-expanded="false">
               <i class="bi bi-bell-fill fs-5"></i>
@@ -85,7 +85,7 @@ const markAllNotificationsAsRead = () => {
             </ul>
           </div>
 
-          <!-- User Info Dropdown -->
+          
           <div class="dropdown">
             <button class="btn btn-link text-decoration-none text-dark d-flex align-items-center gap-2 p-0 dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false">
               <img :src="currentUser?.avatar" alt="Avatar" class="rounded-circle shadow-sm" style="width: 38px; height: 38px; object-fit: cover;">
@@ -117,7 +117,7 @@ const markAllNotificationsAsRead = () => {
         </div>
       </header>
 
-      <!-- Main Body -->
+      
       <main class="portal-body">
         <router-view v-slot="{ Component }">
           <transition name="fade-slide" mode="out-in">
@@ -141,7 +141,7 @@ const markAllNotificationsAsRead = () => {
   font-size: 0.875rem;
 }
 
-/* Slide fade transitions for dashboard */
+
 .fade-slide-enter-active,
 .fade-slide-leave-active {
   transition: all 0.2s ease;

@@ -26,7 +26,7 @@ body {
   overflow-x: hidden;
 }
 
-/* Scrollbar styling */
+
 ::-webkit-scrollbar {
   width: 6px;
   height: 6px;
@@ -42,7 +42,7 @@ body {
   background: #94a3b8;
 }
 
-/* Sidebar Styling */
+
 .portal-wrapper {
   display: flex;
   min-height: 100vh;
@@ -143,7 +143,7 @@ body {
   overflow-y: auto;
 }
 
-/* Premium Visual Elements */
+
 .premium-card {
   background: #ffffff;
   border: 1px solid var(--border-color);
@@ -166,7 +166,7 @@ body {
   box-shadow: var(--card-shadow);
 }
 
-/* Glow effects */
+
 .btn-glow-primary:hover {
   box-shadow: 0 0 15px rgba(13, 110, 253, 0.4);
 }
@@ -175,7 +175,7 @@ body {
   box-shadow: 0 0 15px rgba(25, 135, 84, 0.4);
 }
 
-/* Hero Section Landing Page */
+
 .hero-section {
   background: radial-gradient(circle at 10% 20%, rgb(239, 246, 255) 0%, rgb(219, 234, 254) 90%);
   padding: 100px 0;
@@ -189,14 +189,14 @@ body {
   position: relative;
 }
 
-/* Badge styles */
+
 .badge-pill {
   border-radius: 50rem;
   padding: 0.35em 0.8em;
   font-weight: 500;
 }
 
-/* Utility Animations */
+
 @keyframes fadeIn {
   from { opacity: 0; transform: translateY(10px); }
   to { opacity: 1; transform: translateY(0); }
@@ -206,7 +206,7 @@ body {
   animation: fadeIn 0.4s ease-out forwards;
 }
 
-/* Custom Table Overrides */
+
 .table-responsive-custom {
   border-radius: 12px;
   overflow: hidden;
@@ -228,7 +228,7 @@ body {
   vertical-align: middle;
 }
 
-/* Stat Cards Pulse Graphic */
+
 .stat-trend {
   font-size: 0.825rem;
   font-weight: 600;
@@ -243,7 +243,7 @@ body {
   color: var(--danger-color);
 }
 
-/* Landing Page property image zoom */
+
 .zoom-img-container {
   overflow: hidden;
   border-radius: 8px;
@@ -255,7 +255,7 @@ body {
   transform: scale(1.08);
 }
 
-/* Disable focus outlines & shadows globally for clean screenshots */
+
 *:focus,
 *:focus-visible,
 .btn:focus,

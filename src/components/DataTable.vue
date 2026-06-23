@@ -4,7 +4,7 @@ import { ref, computed, watch } from 'vue'
 const props = defineProps({
   headers: {
     type: Array,
-    required: true // [{ text: 'Tenant', value: 'tenantName', sortable: true }]
+    required: true 
   },
   items: {
     type: Array,
@@ -30,12 +30,12 @@ const itemsPerPage = ref(5)
 const sortKey = ref(props.defaultSortKey)
 const sortDesc = ref(props.defaultSortDesc)
 
-// Reset page on search
+
 watch(searchQuery, () => {
   currentPage.value = 1
 })
 
-// Sort handler
+
 const handleSort = (key, sortable = true) => {
   if (!sortable) return
   if (sortKey.value === key) {
@@ -46,11 +46,11 @@ const handleSort = (key, sortable = true) => {
   }
 }
 
-// Filtered and Sorted Items
+
 const filteredAndSortedItems = computed(() => {
   let result = [...props.items]
 
-  // 1. Filter by Search Query
+  
   if (searchQuery.value.trim() !== '') {
     const q = searchQuery.value.toLowerCase().trim()
     result = result.filter(item => {
@@ -61,18 +61,18 @@ const filteredAndSortedItems = computed(() => {
     })
   }
 
-  // 2. Sort Items
+  
   if (sortKey.value) {
     result.sort((a, b) => {
       let valA = a[sortKey.value]
       let valB = b[sortKey.value]
 
-      // Handle numbers
+      
       if (typeof valA === 'number' && typeof valB === 'number') {
         return sortDesc.value ? valB - valA : valA - valB
       }
 
-      // Handle strings
+      
       valA = String(valA).toLowerCase()
       valB = String(valB).toLowerCase()
       if (valA < valB) return sortDesc.value ? 1 : -1
@@ -84,7 +84,7 @@ const filteredAndSortedItems = computed(() => {
   return result
 })
 
-// Pagination
+
 const totalPages = computed(() => {
   return Math.ceil(filteredAndSortedItems.value.length / itemsPerPage.value) || 1
 })
@@ -111,9 +111,9 @@ const goToPage = (page) => {
 
 <template>
   <div class="card border-0 shadow-sm rounded-3">
-    <!-- Header panel with search & page sizes -->
+    
     <div class="card-header bg-white border-0 py-3 px-4 d-flex flex-column flex-sm-row justify-content-between align-items-sm-center gap-3">
-      <!-- Search -->
+      
       <div class="position-relative style-search" style="max-width: 320px; width: 100%;">
         <span class="position-absolute top-50 start-0 translate-middle-y ps-3 text-muted">
           <i class="bi bi-search"></i>
@@ -126,7 +126,7 @@ const goToPage = (page) => {
         >
       </div>
 
-      <!-- Page Size Selector -->
+      
       <div class="d-flex align-items-center gap-2">
         <small class="text-muted text-nowrap">Show entries:</small>
         <select v-model="itemsPerPage" class="form-select form-select-sm rounded-pill border-light-subtle" style="width: 80px;">
@@ -138,7 +138,7 @@ const goToPage = (page) => {
       </div>
     </div>
 
-    <!-- Table -->
+    
     <div class="table-responsive-custom">
       <table class="table table-custom table-hover mb-0">
         <thead>
@@ -169,7 +169,7 @@ const goToPage = (page) => {
           </tr>
           <tr v-for="(item, idx) in paginatedItems" :key="item.id || idx" class="align-middle">
             <td v-for="h in headers" :key="h.value">
-              <!-- Slotted Cell support -->
+              
               <slot :name="`item-${h.value}`" :item="item" :index="idx">
                 {{ item[h.value] }}
               </slot>
@@ -179,11 +179,11 @@ const goToPage = (page) => {
       </table>
     </div>
 
-    <!-- Pagination Footer -->
+    
     <div class="card-footer bg-white border-0 py-3 px-4 d-flex flex-column flex-sm-row justify-content-between align-items-center gap-3">
       <small class="text-muted">Showing {{ displayedRange }} entries</small>
 
-      <!-- Pagination Buttons -->
+      
       <nav v-if="totalPages > 1" aria-label="Table navigation">
         <ul class="pagination pagination-sm mb-0 rounded-pill overflow-hidden">
           <li class="page-item" :class="{'disabled': currentPage === 1}">

@@ -6,7 +6,7 @@ const rentStore = useRentStore()
 
 const noteTitle = ref('')
 const noteContent = ref('')
-const noteTarget = ref('All') // 'All' or specific tenant ID
+const noteTarget = ref('All') 
 const successMsg = ref(false)
 
 const handleSendNotification = () => {
@@ -23,7 +23,7 @@ const handleSendNotification = () => {
 
   rentStore.addNotification(newNotification)
   
-  // Reset
+  
   noteTitle.value = ''
   noteContent.value = ''
   noteTarget.value = 'All'
@@ -45,14 +45,14 @@ const notifications = computed(() => {
 
 <template>
   <div class="admin-notifications text-start animate-fade-in">
-    <!-- Header -->
+    
     <div class="mb-4">
       <h3 class="fw-bold text-dark mb-1">Announcements & Alerts</h3>
       <p class="text-muted small mb-0">Broadcast warnings, WASA maintenance notices, and invoice alerts to portal bulletin boards.</p>
     </div>
 
     <div class="row g-4">
-      <!-- Broadcaster Form -->
+      
       <div class="col-12 col-lg-5">
         <div class="card border-0 shadow-sm rounded-4 p-4 bg-white sticky-top" style="top: 100px;">
           <h5 class="fw-bold text-dark mb-2">Create Announcement</h5>
@@ -68,7 +68,7 @@ const notifications = computed(() => {
           </div>
 
           <form @submit.prevent="handleSendNotification">
-            <!-- Title -->
+            
             <div class="mb-3">
               <label class="form-label fw-semibold small text-muted">Notice Title</label>
               <input 
@@ -80,7 +80,7 @@ const notifications = computed(() => {
               >
             </div>
 
-            <!-- Audience Target -->
+            
             <div class="mb-3">
               <label class="form-label fw-semibold small text-muted">Target Audience</label>
               <select v-model="noteTarget" class="form-select rounded-pill border-light-subtle" required>
@@ -91,7 +91,7 @@ const notifications = computed(() => {
               </select>
             </div>
 
-            <!-- Content -->
+            
             <div class="mb-4">
               <label class="form-label fw-semibold small text-muted">Notice Content</label>
               <textarea 
@@ -110,7 +110,7 @@ const notifications = computed(() => {
         </div>
       </div>
 
-      <!-- History log -->
+      
       <div class="col-12 col-lg-7">
         <div class="card border-0 shadow-sm rounded-4 p-4 bg-white">
           <h5 class="fw-bold text-dark mb-3">Broadcast Archives</h5>

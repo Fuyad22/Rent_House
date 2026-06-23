@@ -25,12 +25,12 @@ const formatRent = (val) => {
     .trim()
 }
 
-// Payment Recording modal
+
 const showRecordModal = ref(false)
 const selectedPayment = ref(null)
 const payMethod = ref('bKash')
 
-// Invoice Generation modal
+
 const showInvoiceModal = ref(false)
 const selectedTenantId = ref('')
 const invoicePeriod = ref('July 2026')
@@ -57,7 +57,7 @@ const openInvoiceModal = () => {
   showInvoiceModal.value = true
 }
 
-// Watch selected tenant to set lease rent amount
+
 const handleTenantChange = () => {
   const tenant = rentStore.tenants.find(t => t.id === selectedTenantId.value)
   if (tenant) {
@@ -84,7 +84,7 @@ const handleGenerateInvoice = () => {
     unitName: tenant.unitName,
     amount: Number(invoiceAmount.value),
     month: invoicePeriod.value,
-    dueDate: new Date(new Date().setDate(10)).toISOString().split('T')[0] // Defaults to 10th of next month
+    dueDate: new Date(new Date().setDate(10)).toISOString().split('T')[0] 
   }
 
   rentStore.addDueRent(newInvoice)
@@ -92,7 +92,7 @@ const handleGenerateInvoice = () => {
   alert('Rent invoice generated successfully!')
 }
 
-// Active tenants for billing
+
 const activeTenants = computed(() => {
   return rentStore.tenants.filter(t => t.status === 'Active')
 })
@@ -100,7 +100,7 @@ const activeTenants = computed(() => {
 
 <template>
   <div class="admin-payment-list">
-    <!-- Header -->
+    
     <div class="d-flex justify-content-between align-items-center mb-4 text-start">
       <div>
         <h3 class="fw-bold text-dark mb-1">Rent Payments Ledger</h3>
@@ -113,9 +113,9 @@ const activeTenants = computed(() => {
       </div>
     </div>
 
-    <!-- Data Table -->
+    
     <DataTable :headers="headers" :items="payments" searchPlaceholder="Search payment ledgers...">
-      <!-- Property Flat -->
+      
       <template #item-propertyName="{ item }">
         <div class="text-start">
           <span class="fw-semibold text-dark d-block" style="font-size: 0.9rem;">{{ item.propertyName }}</span>
@@ -123,17 +123,17 @@ const activeTenants = computed(() => {
         </div>
       </template>
 
-      <!-- Amount -->
+      
       <template #item-amount="{ item }">
         <span class="fw-bold text-dark">{{ formatRent(item.amount) }}</span>
       </template>
 
-      <!-- Payment Date -->
+      
       <template #item-paymentDate="{ item }">
         <span class="text-secondary small">{{ item.paymentDate || '—' }}</span>
       </template>
 
-      <!-- Method -->
+      
       <template #item-method="{ item }">
         <span v-if="item.method" class="badge bg-light text-dark border px-2 py-1.5 fw-medium">
           {{ item.method }}
@@ -141,7 +141,7 @@ const activeTenants = computed(() => {
         <span v-else class="text-muted">—</span>
       </template>
 
-      <!-- Status -->
+      
       <template #item-status="{ item }">
         <span :class="['badge rounded-pill px-3 py-1.5 fw-semibold', 
           item.status === 'Paid' ? 'bg-success-subtle text-success' : 'bg-danger-subtle text-danger']">
@@ -149,7 +149,7 @@ const activeTenants = computed(() => {
         </span>
       </template>
 
-      <!-- Action -->
+      
       <template #item-action="{ item }">
         <div class="text-end">
           <button 
@@ -166,7 +166,7 @@ const activeTenants = computed(() => {
       </template>
     </DataTable>
 
-    <!-- Modal: Record Payment -->
+    
     <div v-if="showRecordModal" class="modal-backdrop fade show" style="z-index: 1040;"></div>
     <div v-if="showRecordModal" class="modal fade show d-block" style="z-index: 1050;" tabindex="-1" role="dialog">
       <div class="modal-dialog modal-dialog-centered" role="document">
@@ -210,7 +210,7 @@ const activeTenants = computed(() => {
       </div>
     </div>
 
-    <!-- Modal: Bill Next Rent -->
+    
     <div v-if="showInvoiceModal" class="modal-backdrop fade show" style="z-index: 1040;"></div>
     <div v-if="showInvoiceModal" class="modal fade show d-block" style="z-index: 1050; overflow-y: auto;" tabindex="-1" role="dialog">
       <div class="modal-dialog modal-dialog-centered" role="document">
@@ -225,7 +225,7 @@ const activeTenants = computed(() => {
               <p class="text-muted small mb-4">Generate rent invoice dues for a tenant for the specified calendar month.</p>
               
               <div class="row g-3">
-                <!-- Tenant Selector -->
+                
                 <div class="col-12">
                   <label class="form-label fw-semibold small text-muted">Select Tenant</label>
                   <select v-model="selectedTenantId" @change="handleTenantChange" class="form-select rounded-pill border-light-subtle" required>
@@ -235,12 +235,12 @@ const activeTenants = computed(() => {
                     </option>
                   </select>
                 </div>
-                <!-- Period -->
+                
                 <div class="col-12 col-md-6">
                   <label class="form-label fw-semibold small text-muted">Rent Month</label>
                   <input v-model="invoicePeriod" type="text" class="form-control rounded-pill border-light-subtle ps-3" placeholder="e.g. July 2026" required>
                 </div>
-                <!-- Amount -->
+                
                 <div class="col-12 col-md-6">
                   <label class="form-label fw-semibold small text-muted">Rent Amount (৳)</label>
                   <input v-model="invoiceAmount" type="number" class="form-control rounded-pill border-light-subtle ps-3" required>

@@ -39,7 +39,7 @@ const handleDelete = (id) => {
 
 <template>
   <div class="admin-property-list">
-    <!-- Header Title -->
+    
     <div class="d-flex justify-content-between align-items-center mb-4 text-start">
       <div>
         <h3 class="fw-bold text-dark mb-1">Properties Database</h3>
@@ -52,9 +52,9 @@ const handleDelete = (id) => {
       </div>
     </div>
 
-    <!-- Data Table -->
+    
     <DataTable :headers="headers" :items="properties" searchPlaceholder="Search properties...">
-      <!-- Name slot -->
+      
       <template #item-name="{ item }">
         <div class="d-flex align-items-center gap-3">
           <img :src="item.image" alt="Thumb" class="rounded-3 shadow-sm" style="width: 48px; height: 48px; object-fit: cover;">
@@ -65,19 +65,19 @@ const handleDelete = (id) => {
         </div>
       </template>
 
-      <!-- Rent Slot -->
+      
       <template #item-rent="{ item }">
         <span class="fw-semibold text-dark">{{ formatRent(item.rent) }}</span>
       </template>
 
-      <!-- Available Units Slot -->
+      
       <template #item-availableUnits="{ item }">
         <span :class="['badge px-2.5 py-1.5 fw-semibold', item.availableUnits > 0 ? 'bg-success-subtle text-success' : 'bg-danger-subtle text-danger']">
           {{ item.availableUnits }} vacant
         </span>
       </template>
 
-      <!-- Actions slot -->
+      
       <template #item-actions="{ item }">
         <div class="d-flex gap-2 justify-content-end">
           <button @click="handleEdit(item.id)" class="btn btn-sm btn-outline-secondary rounded-circle" style="width: 32px; height: 32px; padding: 0;">

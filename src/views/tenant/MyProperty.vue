@@ -27,7 +27,7 @@ const handleSendMessage = () => {
     return
   }
 
-  // Simulating message transmission
+  
   msgSuccess.value = true
   msgText.value = ''
 
@@ -39,16 +39,16 @@ const handleSendMessage = () => {
 
 <template>
   <div class="tenant-my-property text-start animate-fade-in" v-if="property">
-    <!-- Header -->
+    
     <div class="mb-4">
       <h3 class="fw-bold text-dark mb-1">My Accommodations</h3>
       <p class="text-muted small mb-0">Overview of your assigned building specs, active rules handbook, and letting contacts.</p>
     </div>
 
     <div class="row g-4">
-      <!-- Property info and handbook -->
+      
       <div class="col-12 col-lg-8">
-        <!-- Photo and Info Card -->
+        
         <div class="card border-0 shadow-sm rounded-4 overflow-hidden mb-4 bg-white">
           <div style="height: 260px; overflow: hidden;">
             <img :src="property.image" :alt="property.name" class="w-100 h-100 object-cover">
@@ -79,7 +79,7 @@ const handleSendMessage = () => {
           </div>
         </div>
 
-        <!-- Rules Handbook -->
+        
         <div class="card border-0 shadow-sm rounded-4 p-4 bg-white">
           <h5 class="fw-bold text-dark mb-3">Building Rules & Tenancy Handbook</h5>
           <p class="text-muted small mb-4">Please abide by the building guidelines to ensure a harmonious environment for all residents.</p>
@@ -112,9 +112,9 @@ const handleSendMessage = () => {
         </div>
       </div>
 
-      <!-- Landlord contact and direct message -->
+      
       <div class="col-12 col-lg-4">
-        <!-- Representative info -->
+        
         <div class="card border-0 shadow-sm rounded-4 p-4 bg-white mb-4">
           <h5 class="fw-bold text-dark mb-3">Property Representative</h5>
           <div class="d-flex align-items-center gap-3 mb-4">
@@ -132,7 +132,7 @@ const handleSendMessage = () => {
           </ul>
         </div>
 
-        <!-- Direct Message Form -->
+        
         <div class="card border-0 shadow-sm rounded-4 p-4 bg-white text-start">
           <h5 class="fw-bold text-dark mb-2">Message Letting Office</h5>
           <p class="text-muted small mb-4">Send a direct instant message regarding rules or rules complaints.</p>

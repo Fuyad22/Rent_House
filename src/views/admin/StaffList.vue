@@ -21,7 +21,7 @@ const showAddModal = ref(false)
 const showSalaryModal = ref(false)
 const isEditing = ref(false)
 
-// Form fields
+
 const staffForm = ref({
   id: '',
   name: '',
@@ -105,7 +105,7 @@ const formatCurrency = (val) => {
 
 <template>
   <div class="admin-staff-list animate-fade-in">
-    <!-- Header -->
+    
     <div class="d-flex justify-content-between align-items-center mb-4 text-start">
       <div>
         <h3 class="fw-bold text-dark mb-1">Staff Management</h3>
@@ -116,7 +116,7 @@ const formatCurrency = (val) => {
       </button>
     </div>
 
-    <!-- Stats row -->
+    
     <div class="row g-4 mb-4 text-start">
       <div class="col-12 col-md-4">
         <div class="card border-0 shadow-sm rounded-4 p-3 bg-white d-flex flex-row align-items-center gap-3">
@@ -153,9 +153,9 @@ const formatCurrency = (val) => {
       </div>
     </div>
 
-    <!-- Data Table -->
+    
     <DataTable :headers="headers" :items="staffList" searchPlaceholder="Search staff by name or role...">
-      <!-- Name -->
+      
       <template #item-name="{ item }">
         <div class="d-flex align-items-center gap-2 text-start">
           <div class="rounded-circle bg-primary text-white d-flex align-items-center justify-content-center fw-bold" style="width: 32px; height: 32px; font-size: 0.85rem;">
@@ -168,12 +168,12 @@ const formatCurrency = (val) => {
         </div>
       </template>
 
-      <!-- Salary -->
+      
       <template #item-salary="{ item }">
         <span class="fw-bold text-dark">{{ formatCurrency(item.salary) }}</span>
       </template>
 
-      <!-- Attendance Toggle -->
+      
       <template #item-attendance="{ item }">
         <div class="text-start">
           <button 
@@ -188,7 +188,7 @@ const formatCurrency = (val) => {
         </div>
       </template>
 
-      <!-- Status -->
+      
       <template #item-status="{ item }">
         <span :class="['badge rounded-pill px-3 py-1.5 fw-semibold', 
           item.status === 'Active' ? 'bg-success-subtle text-success' : 'bg-danger-subtle text-danger']">
@@ -196,7 +196,7 @@ const formatCurrency = (val) => {
         </span>
       </template>
 
-      <!-- Actions -->
+      
       <template #item-action="{ item }">
         <div class="d-flex justify-content-end gap-2">
           <button @click="openSalaryModal(item)" class="btn btn-outline-warning btn-sm rounded-pill px-3" title="Record Salary Pay">
@@ -209,7 +209,7 @@ const formatCurrency = (val) => {
       </template>
     </DataTable>
 
-    <!-- Modal: Add/Edit Staff -->
+    
     <div v-if="showAddModal" class="modal-backdrop fade show" style="z-index: 1040;"></div>
     <div v-if="showAddModal" class="modal fade show d-block text-start" style="z-index: 1050;" tabindex="-1" role="dialog">
       <div class="modal-dialog modal-dialog-centered" role="document">
@@ -257,7 +257,7 @@ const formatCurrency = (val) => {
       </div>
     </div>
 
-    <!-- Modal: Salary Payout -->
+    
     <div v-if="showSalaryModal" class="modal-backdrop fade show" style="z-index: 1040;"></div>
     <div v-if="showSalaryModal" class="modal fade show d-block text-start" style="z-index: 1050;" tabindex="-1" role="dialog">
       <div class="modal-dialog modal-dialog-centered modal-sm" style="max-width: 380px;" role="document">

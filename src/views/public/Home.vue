@@ -7,7 +7,7 @@ import PropertyCard from '@/components/PropertyCard.vue'
 const router = useRouter()
 const rentStore = useRentStore()
 
-// Local search filters
+
 const searchLocation = ref('')
 const searchType = ref('')
 
@@ -16,7 +16,7 @@ const propertyTypes = computed(() => {
   return [...new Set(types)]
 })
 
-// Get top 3 properties as featured
+
 const featuredProperties = computed(() => {
   return rentStore.properties.slice(0, 3)
 })
@@ -34,7 +34,7 @@ const handleSearch = () => {
 
 <template>
   <div class="home-view">
-    <!-- Hero Banner Section -->
+    
     <section class="hero-section text-center text-lg-start">
       <div class="container position-relative">
         <div class="row align-items-center g-5">
@@ -64,13 +64,13 @@ const handleSearch = () => {
       </div>
     </section>
 
-    <!-- Interactive Hero Search Filter Card -->
+    
     <section class="container position-relative mb-5" style="z-index: 10;">
       <div class="row justify-content-center">
         <div class="col-12 col-lg-10">
           <div class="card hero-search-card shadow-lg border-0 rounded-4 p-4 bg-white">
             <form @submit.prevent="handleSearch" class="row g-3 align-items-center">
-              <!-- Location Filter -->
+              
               <div class="col-12 col-md-5 text-start">
                 <label class="form-label fw-bold text-dark mb-1">
                   <i class="bi bi-geo-alt-fill text-danger me-1"></i> Location
@@ -83,7 +83,7 @@ const handleSearch = () => {
                 >
               </div>
 
-              <!-- Property Type Filter -->
+              
               <div class="col-12 col-md-4 text-start">
                 <label class="form-label fw-bold text-dark mb-1">
                   <i class="bi bi-building me-1 text-primary"></i> Property Type
@@ -94,7 +94,7 @@ const handleSearch = () => {
                 </select>
               </div>
 
-              <!-- Search Button -->
+              
               <div class="col-12 col-md-3 mt-4 text-center">
                 <button type="submit" class="btn btn-primary w-100 py-2.5 rounded-pill fw-semibold btn-glow-primary">
                   <i class="bi bi-search me-1"></i> Search Homes
@@ -106,7 +106,7 @@ const handleSearch = () => {
       </div>
     </section>
 
-    <!-- Key Metrics / Statistics Section -->
+    
     <section class="py-5 bg-white border-bottom border-top">
       <div class="container">
         <div class="row g-4 text-center">
@@ -138,7 +138,7 @@ const handleSearch = () => {
       </div>
     </section>
 
-    <!-- Featured Properties Grid -->
+    
     <section class="py-5">
       <div class="container text-center text-md-start">
         <div class="d-flex flex-column flex-md-row justify-content-between align-items-center mb-5 gap-3">
@@ -159,7 +159,7 @@ const handleSearch = () => {
       </div>
     </section>
 
-    <!-- Why Choose RentHouse Section -->
+    
     <section class="py-5 bg-light-subtle">
       <div class="container text-center">
         <span class="text-primary fw-bold text-uppercase small tracking-wider">Features</span>
@@ -205,7 +205,7 @@ const handleSearch = () => {
       </div>
     </section>
 
-    <!-- Testimonials Section -->
+    
     <section class="py-5 bg-white border-top">
       <div class="container text-center">
         <span class="text-primary fw-bold text-uppercase small tracking-wider">Testimonials</span>
@@ -247,7 +247,7 @@ const handleSearch = () => {
       </div>
     </section>
 
-    <!-- Call to Action Banner -->
+    
     <section class="py-5 bg-primary text-white text-center position-relative overflow-hidden">
       <div class="position-absolute w-100 h-100 top-0 start-0 opacity-10 bg-grid-pattern"></div>
       <div class="container py-4 z-3 position-relative">

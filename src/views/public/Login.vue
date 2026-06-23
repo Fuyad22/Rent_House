@@ -21,7 +21,7 @@ const handleLogin = async () => {
   isSubmitting.value = true
   errorMessage.value = ''
   
-  // Simulate network latency (200ms)
+  
   await new Promise(resolve => setTimeout(resolve, 200))
   
   const res = authStore.login(email.value, password.value)
@@ -35,7 +35,7 @@ const handleLogin = async () => {
   }
 }
 
-// Demo quick login helper
+
 const quickLogin = (role) => {
   if (role === 'admin') {
     email.value = 'admin@renthouse.com'
@@ -53,14 +53,14 @@ const quickLogin = (role) => {
     <h4 class="fw-bold text-dark text-center mb-1">Access Account</h4>
     <p class="text-muted text-center small mb-4">Enter credentials or select a demo account below.</p>
 
-    <!-- Error Message Alert -->
+    
     <div v-if="errorMessage" class="alert alert-danger border-0 rounded-3 py-2 px-3 mb-3 small d-flex align-items-center gap-2 animate-fade-in" role="alert">
       <i class="bi bi-exclamation-octagon-fill text-danger fs-6"></i>
       <span class="text-danger">{{ errorMessage }}</span>
     </div>
 
     <form @submit.prevent="handleLogin">
-      <!-- Email -->
+      
       <div class="mb-3">
         <label class="form-label small fw-semibold text-secondary">Email Address</label>
         <div class="position-relative">
@@ -77,7 +77,7 @@ const quickLogin = (role) => {
         </div>
       </div>
 
-      <!-- Password -->
+      
       <div class="mb-4">
         <div class="d-flex justify-content-between align-items-center mb-1">
           <label class="form-label small fw-semibold text-secondary mb-0">Password</label>
@@ -97,7 +97,7 @@ const quickLogin = (role) => {
         </div>
       </div>
 
-      <!-- Submit button -->
+      
       <button 
         type="submit" 
         class="btn btn-primary w-100 rounded-pill py-2.5 fw-semibold mb-4 btn-glow-primary"
@@ -107,7 +107,7 @@ const quickLogin = (role) => {
         Sign In
       </button>
 
-      <!-- Divider for Demo shortcuts -->
+      
       <div class="position-relative text-center my-4">
         <hr class="text-muted opacity-25">
         <span class="position-absolute top-50 start-50 translate-middle bg-white px-2 text-muted small" style="font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.05em;">
@@ -115,7 +115,7 @@ const quickLogin = (role) => {
         </span>
       </div>
 
-      <!-- Demo shortcuts -->
+      
       <div class="row g-2 mb-3">
         <div class="col-6">
           <button 

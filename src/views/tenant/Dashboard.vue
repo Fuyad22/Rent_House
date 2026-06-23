@@ -9,13 +9,13 @@ const rentStore = useRentStore()
 
 const currentUser = computed(() => authStore.currentUser)
 
-// Get active lease details
+
 const activeLease = computed(() => {
   if (!currentUser.value) return null
   return rentStore.getLeaseByTenantId(currentUser.value.id)
 })
 
-// Find outstanding payments
+
 const myPayments = computed(() => {
   if (!currentUser.value) return []
   return rentStore.getPaymentsByTenantId(currentUser.value.id)
@@ -35,7 +35,7 @@ const myComplaints = computed(() => {
   return rentStore.getComplaintsByTenantId(currentUser.value.id)
 })
 
-// Formatting currency helper
+
 const formatRent = (val) => {
   return new Intl.NumberFormat('bn-BD', { style: 'currency', currency: 'BDT', maximumFractionDigits: 0 })
     .format(val)
@@ -43,11 +43,11 @@ const formatRent = (val) => {
     .trim()
 }
 
-// Compute dynamic activities timeline (university requirements: Rent Paid, Complaint Resolved, Lease Updated)
+
 const activities = computed(() => {
   const list = []
   
-  // Paid Payments
+  
   myPayments.value.filter(p => p.status === 'Paid').forEach(p => {
     list.push({
       id: `p-${p.id}`,
@@ -58,7 +58,7 @@ const activities = computed(() => {
     })
   })
 
-  // Due Payments
+  
   if (duePayment.value) {
     list.push({
       id: `pd-${duePayment.value.id}`,
@@ -69,7 +69,7 @@ const activities = computed(() => {
     })
   }
 
-  // Resolved Maintenance
+  
   myMaintenance.value.filter(m => m.status === 'Resolved').forEach(m => {
     list.push({
       id: `m-${m.id}`,
@@ -80,7 +80,7 @@ const activities = computed(() => {
     })
   })
 
-  // Complaints Replied
+  
   myComplaints.value.filter(c => c.status === 'Replied').forEach(c => {
     list.push({
       id: `c-${c.id}`,
@@ -91,7 +91,7 @@ const activities = computed(() => {
     })
   })
 
-  // Lease Status
+  
   if (activeLease.value) {
     list.push({
       id: 'lease-init',
@@ -108,15 +108,15 @@ const activities = computed(() => {
 
 <template>
   <div class="tenant-dashboard text-start">
-    <!-- Header -->
+    
     <div class="mb-4">
       <h3 class="fw-bold text-dark mb-1">Welcome back, {{ currentUser?.name }}!</h3>
       <p class="text-muted small mb-0">Overview of your tenancy, billing payments dues, and repair tickets.</p>
     </div>
 
-    <!-- Stat cards -->
+    
     <div class="row g-4 mb-4">
-      <!-- Current rent card -->
+      
       <div class="col-12 col-md-4">
         <StatCard 
           title="Current Flat Rent" 
@@ -129,7 +129,7 @@ const activities = computed(() => {
         />
       </div>
 
-      <!-- Outstanding balance card -->
+      
       <div class="col-12 col-md-4">
         <StatCard 
           title="Outstanding Due" 
@@ -142,7 +142,7 @@ const activities = computed(() => {
         />
       </div>
 
-      <!-- Lease Status card -->
+      
       <div class="col-12 col-md-4">
         <StatCard 
           title="Lease Agreement" 
@@ -156,9 +156,9 @@ const activities = computed(() => {
       </div>
     </div>
 
-    <!-- Main Content split grid -->
+    
     <div class="row g-4">
-      <!-- Activity logs and updates timeline -->
+      
       <div class="col-12 col-lg-7">
         <div class="card border-0 shadow-sm rounded-4 p-4 bg-white">
           <h5 class="fw-bold text-dark mb-1">Recent Activities Log</h5>
@@ -188,9 +188,9 @@ const activities = computed(() => {
         </div>
       </div>
 
-      <!-- Action hub & announcements -->
+      
       <div class="col-12 col-lg-5">
-        <!-- Pay Rent CTA -->
+        
         <div class="card border-0 shadow-sm rounded-4 p-4 text-white bg-primary mb-4 position-relative overflow-hidden">
           <div class="position-absolute bg-grid-pattern opacity-10 w-100 h-100 top-0 start-0"></div>
           <div class="z-3 position-relative">
@@ -214,7 +214,7 @@ const activities = computed(() => {
           </div>
         </div>
 
-        <!-- Submit maintenance card -->
+        
         <div class="card border-0 shadow-sm rounded-4 p-4 bg-white text-start">
           <h5 class="fw-bold text-dark mb-2">Submit Repair Request</h5>
           <p class="text-muted small mb-4">Experiencing plumbing, heating, or wiring problems in your flat? Submit a request.</p>

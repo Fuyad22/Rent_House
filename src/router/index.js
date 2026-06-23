@@ -1,13 +1,13 @@
 import { createRouter, createWebHistory } from 'vue-router'
 import { useAuthStore } from '@/store/authStore'
 
-// Layouts
+
 import PublicLayout from '@/layouts/PublicLayout.vue'
 import AdminLayout from '@/layouts/AdminLayout.vue'
 import TenantLayout from '@/layouts/TenantLayout.vue'
 import AuthLayout from '@/layouts/AuthLayout.vue'
 
-// Public Views
+
 import Home from '@/views/public/Home.vue'
 import About from '@/views/public/About.vue'
 import Properties from '@/views/public/Properties.vue'
@@ -16,7 +16,7 @@ import Contact from '@/views/public/Contact.vue'
 import Login from '@/views/public/Login.vue'
 import Register from '@/views/public/Register.vue'
 
-// Admin Views
+
 import AdminDashboard from '@/views/admin/Dashboard.vue'
 import AdminPropertyList from '@/views/admin/PropertyList.vue'
 import AdminPropertyForm from '@/views/admin/PropertyForm.vue'
@@ -34,7 +34,7 @@ import AdminStaffList from '@/views/admin/StaffList.vue'
 import AdminVisitorList from '@/views/admin/VisitorList.vue'
 import AdminAiTools from '@/views/admin/AiTools.vue'
 
-// Tenant Views
+
 import TenantDashboard from '@/views/tenant/Dashboard.vue'
 import TenantMyProperty from '@/views/tenant/MyProperty.vue'
 import TenantLeaseDetails from '@/views/tenant/LeaseDetails.vue'
@@ -48,7 +48,7 @@ import TenantVisitorRegister from '@/views/tenant/VisitorRegister.vue'
 import TenantAiChat from '@/views/tenant/AiChat.vue'
 
 const routes = [
-  // Public Routes
+  
   {
     path: '/',
     component: PublicLayout,
@@ -61,7 +61,7 @@ const routes = [
     ]
   },
   
-  // Auth Routes
+  
   {
     path: '/',
     component: AuthLayout,
@@ -71,7 +71,7 @@ const routes = [
     ]
   },
   
-  // Admin Routes
+  
   {
     path: '/admin',
     component: AdminLayout,
@@ -98,7 +98,7 @@ const routes = [
     ]
   },
   
-  // Tenant Routes
+  
   {
     path: '/tenant',
     component: TenantLayout,
@@ -119,7 +119,7 @@ const routes = [
     ]
   },
   
-  // Catch All (Redirect to Home)
+  
   {
     path: '/:pathMatch(.*)*',
     redirect: '/'
@@ -134,7 +134,7 @@ const router = createRouter({
   }
 })
 
-// Navigation Guards
+
 router.beforeEach((to, from, next) => {
   const authStore = useAuthStore()
   const requiresAuth = to.matched.some(record => record.meta.requiresAuth)
@@ -144,7 +144,7 @@ router.beforeEach((to, from, next) => {
     if (!authStore.isAuthenticated) {
       next({ name: 'login', query: { redirect: to.fullPath } })
     } else if (requiredRole && authStore.role !== requiredRole) {
-      // Role mismatch redirection
+      
       if (authStore.role === 'admin') {
         next({ name: 'admin-dashboard' })
       } else if (authStore.role === 'tenant') {
@@ -156,7 +156,7 @@ router.beforeEach((to, from, next) => {
       next()
     }
   } else {
-    // If logged in, block access to Login and Register
+    
     if (authStore.isAuthenticated && (to.name === 'login' || to.name === 'register')) {
       if (authStore.role === 'admin') {
         next({ name: 'admin-dashboard' })

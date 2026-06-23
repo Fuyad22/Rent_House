@@ -17,14 +17,14 @@ const props = defineProps({
 const router = useRouter()
 const rentStore = useRentStore()
 
-// Form Fields State
+
 const name = ref('')
 const location = ref('')
 const type = ref('Apartment Complex')
 const rent = ref(15000)
 const image = ref('https://images.unsplash.com/photo-1545324418-cc1a3fa10c00?auto=format&fit=crop&w=600&q=80')
 const description = ref('')
-const unitsCount = ref(4) // Generation count
+const unitsCount = ref(4) 
 const selectedAmenities = ref([])
 
 const availableAmenities = ['WiFi', 'Lift', 'Generator', '24/7 Security', 'Parking', 'Gym', 'Swimming Pool']
@@ -80,10 +80,10 @@ const handleSubmit = () => {
       amenities: selectedAmenities.value
     }
     
-    // Add property
+    
     const newPropId = rentStore.addProperty(newProp)
     
-    // Auto-generate vacant units for this building (Flat 101, Flat 102...)
+    
     for (let i = 1; i <= Number(unitsCount.value); i++) {
       const uName = `Flat ${100 + i}`
       rentStore.addUnit({
@@ -105,17 +105,17 @@ const cancelForm = () => {
 
 <template>
   <div class="admin-property-form py-2 text-start">
-    <!-- Header -->
+    
     <div class="mb-4">
       <h3 class="fw-bold text-dark mb-1">{{ titleText }}</h3>
       <p class="text-muted small mb-0">Record dimensions, pictures, core leasing rates, and generate building database directories.</p>
     </div>
 
-    <!-- Card Form -->
+    
     <div class="card border-0 shadow-sm rounded-4 p-4 p-md-5 bg-white">
       <form @submit.prevent="handleSubmit">
         <div class="row g-4">
-          <!-- Property Name -->
+          
           <div class="col-12 col-md-6">
             <label class="form-label fw-semibold small text-muted">Building / Property Name</label>
             <input 
@@ -127,7 +127,7 @@ const cancelForm = () => {
             >
           </div>
 
-          <!-- Location -->
+          
           <div class="col-12 col-md-6">
             <label class="form-label fw-semibold small text-muted">Address / Location</label>
             <input 
@@ -139,7 +139,7 @@ const cancelForm = () => {
             >
           </div>
 
-          <!-- Accommodation Type -->
+          
           <div class="col-12 col-md-4">
             <label class="form-label fw-semibold small text-muted">Category Type</label>
             <select v-model="type" class="form-select rounded-pill border-light-subtle">
@@ -147,7 +147,7 @@ const cancelForm = () => {
             </select>
           </div>
 
-          <!-- Default Monthly Rent -->
+          
           <div class="col-12 col-md-4">
             <label class="form-label fw-semibold small text-muted">Baseline Rent (৳/mo)</label>
             <input 
@@ -159,7 +159,7 @@ const cancelForm = () => {
             >
           </div>
 
-          <!-- Units Count (Create Only) -->
+          
           <div class="col-12 col-md-4" v-if="!isEdit">
             <label class="form-label fw-semibold small text-muted">Generate Vacant Flats Count</label>
             <input 
@@ -173,7 +173,7 @@ const cancelForm = () => {
             >
           </div>
 
-          <!-- Image URL -->
+          
           <div class="col-12">
             <label class="form-label fw-semibold small text-muted">Picture URL Link</label>
             <input 
@@ -184,7 +184,7 @@ const cancelForm = () => {
             >
           </div>
 
-          <!-- Description -->
+          
           <div class="col-12">
             <label class="form-label fw-semibold small text-muted">Property Description</label>
             <textarea 
@@ -196,7 +196,7 @@ const cancelForm = () => {
             ></textarea>
           </div>
 
-          <!-- Amenities Checklist -->
+          
           <div class="col-12">
             <label class="form-label fw-semibold small text-muted d-block mb-3">Include Facilities</label>
             <div class="d-flex flex-wrap gap-4">
@@ -215,7 +215,7 @@ const cancelForm = () => {
             </div>
           </div>
 
-          <!-- Buttons -->
+          
           <div class="col-12 mt-5 d-flex gap-3">
             <button type="submit" class="btn btn-primary rounded-pill px-4 py-2.5 fw-semibold btn-glow-primary">
               <i class="bi bi-check2-circle me-1.5"></i> Save Details

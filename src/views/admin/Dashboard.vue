@@ -3,7 +3,7 @@ import { computed } from 'vue'
 import { useRentStore } from '@/store/rentStore'
 import StatCard from '@/components/StatCard.vue'
 
-// Import Chart.js components
+
 import { Bar } from 'vue-chartjs'
 import { Chart as ChartJS, Title, Tooltip, Legend, BarElement, CategoryScale, LinearScale } from 'chart.js'
 
@@ -11,11 +11,11 @@ ChartJS.register(Title, Tooltip, Legend, BarElement, CategoryScale, LinearScale)
 
 const rentStore = useRentStore()
 
-// Summary metrics
+
 const totalPropertiesCount = computed(() => rentStore.properties.length)
 const totalTenantsCount = computed(() => rentStore.tenants.filter(t => t.status === 'Active').length)
 
-// Calculate revenue and due amounts
+
 const monthlyRevenue = computed(() => {
   return rentStore.payments
     .filter(p => p.status === 'Paid' && p.month === 'June 2026')
@@ -28,7 +28,7 @@ const duePaymentsTotal = computed(() => {
     .reduce((sum, p) => sum + p.amount, 0)
 })
 
-// Formatting currency
+
 const formatRent = (val) => {
   return new Intl.NumberFormat('bn-BD', { style: 'currency', currency: 'BDT', maximumFractionDigits: 0 })
     .format(val)
@@ -36,7 +36,7 @@ const formatRent = (val) => {
     .trim()
 }
 
-// Chart.js Setup
+
 const chartData = {
   labels: ['Jan 2026', 'Feb 2026', 'Mar 2026', 'Apr 2026', 'May 2026', 'Jun 2026'],
   datasets: [
@@ -45,7 +45,7 @@ const chartData = {
       backgroundColor: '#0D6EFD',
       borderColor: '#0b5ed7',
       borderRadius: 6,
-      data: [350000, 390000, 420000, 400000, 430000, 450000] // Initial baseline + mock updates
+      data: [350000, 390000, 420000, 400000, 430000, 450000] 
     }
   ]
 }
@@ -77,7 +77,7 @@ const chartOptions = {
   }
 }
 
-// Recent transactions list
+
 const recentPayments = computed(() => {
   return [...rentStore.payments]
     .sort((a, b) => {
@@ -87,7 +87,7 @@ const recentPayments = computed(() => {
     .slice(0, 5)
 })
 
-// Urgent Maintenance tickets
+
 const pendingMaintenance = computed(() => {
   return rentStore.maintenance.filter(m => m.status !== 'Resolved').slice(0, 3)
 })
@@ -103,7 +103,7 @@ const recentLogs = computed(() => {
 
 <template>
   <div class="admin-dashboard">
-    <!-- Header Page title -->
+    
     <div class="d-flex justify-content-between align-items-center mb-4 text-start">
       <div>
         <h3 class="fw-bold text-dark mb-1">Performance Dashboard</h3>
@@ -116,7 +116,7 @@ const recentLogs = computed(() => {
       </div>
     </div>
 
-    <!-- Stat Cards Row -->
+    
     <div class="row g-4 mb-4">
       <div class="col-12 col-sm-6 col-lg-3">
         <StatCard 
@@ -161,7 +161,7 @@ const recentLogs = computed(() => {
     </div>
 
     <div class="row g-4 mb-4">
-      <!-- Chart Area -->
+      
       <div class="col-12 col-xl-8 text-start">
         <div class="card border-0 shadow-sm rounded-4 p-4 bg-white h-100">
           <h5 class="fw-bold text-dark mb-1">Financial Collections Overview</h5>
@@ -172,7 +172,7 @@ const recentLogs = computed(() => {
         </div>
       </div>
 
-      <!-- Quick Maintenance Panel -->
+      
       <div class="col-12 col-xl-4 text-start">
         <div class="card border-0 shadow-sm rounded-4 p-4 bg-white h-100">
           <div class="d-flex justify-content-between align-items-center mb-3">
@@ -207,9 +207,9 @@ const recentLogs = computed(() => {
       </div>
     </div>
 
-    <!-- Real-Time Security Operations Board -->
+    
     <div class="row g-4 mb-4 text-start animate-fade-in">
-      <!-- Active Visitors Widget -->
+      
       <div class="col-12 col-lg-4">
         <div class="card border-0 shadow-sm rounded-4 p-4 bg-white h-100">
           <div class="d-flex justify-content-between align-items-center mb-3">
@@ -235,7 +235,7 @@ const recentLogs = computed(() => {
         </div>
       </div>
 
-      <!-- Activity logs summary widget -->
+      
       <div class="col-12 col-lg-8">
         <div class="card border-0 shadow-sm rounded-4 p-4 bg-white h-100">
           <div class="d-flex justify-content-between align-items-center mb-3">
@@ -257,7 +257,7 @@ const recentLogs = computed(() => {
       </div>
     </div>
 
-    <!-- Recent Payments Grid -->
+    
     <div class="row g-4">
       <div class="col-12 text-start">
         <div class="card border-0 shadow-sm rounded-4 p-4 bg-white">

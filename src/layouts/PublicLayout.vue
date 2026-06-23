@@ -22,7 +22,7 @@ import Footer from '@/components/Footer.vue'
   background-color: #ffffff;
 }
 
-/* Page transitions */
+
 .fade-enter-active,
 .fade-leave-active {
   transition: opacity 0.2s ease;

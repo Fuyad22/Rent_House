@@ -1,6 +1,6 @@
 <template>
   <div class="about-view py-5 bg-white">
-    <!-- Header Hero -->
+    
     <section class="container text-center mb-5 animate-fade-in">
       <span class="badge bg-primary-subtle text-primary border border-primary px-3 py-2 rounded-pill fw-semibold mb-3">
         Project Mission
@@ -11,7 +11,7 @@
       </p>
     </section>
 
-    <!-- Core Vision and Values -->
+    
     <section class="py-5 bg-light border-bottom border-top">
       <div class="container text-center">
         <h3 class="fw-bold mb-5 text-dark">Our Pillars of Excellence</h3>
@@ -53,7 +53,7 @@
       </div>
     </section>
 
-    <!-- Project Development Timeline -->
+    
     <section class="container py-5">
       <h3 class="fw-bold text-center mb-5 text-dark">Development Milestones</h3>
       <div class="row justify-content-center">
@@ -102,7 +102,7 @@
       </div>
     </section>
 
-    <!-- Mock Team Section -->
+    
     <section class="py-5 bg-light border-top">
       <div class="container text-center">
         <h3 class="fw-bold mb-5 text-dark">Our Engineering Team</h3>

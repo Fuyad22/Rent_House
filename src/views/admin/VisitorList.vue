@@ -33,13 +33,13 @@ const handleCheckout = (visitorId) => {
 
 <template>
   <div class="admin-visitor-list animate-fade-in">
-    <!-- Header -->
+    
     <div class="mb-4 text-start">
       <h3 class="fw-bold text-dark mb-1">Visitor Passes & Logs</h3>
       <p class="text-muted small mb-0">Monitor building entry, generate guest records, and update checkout timestamps.</p>
     </div>
 
-    <!-- Quick Stats -->
+    
     <div class="row g-4 mb-4 text-start">
       <div class="col-12 col-md-6">
         <div class="card border-0 shadow-sm rounded-4 p-3 bg-white d-flex flex-row align-items-center gap-3">
@@ -65,14 +65,14 @@ const handleCheckout = (visitorId) => {
       </div>
     </div>
 
-    <!-- Table -->
+    
     <DataTable :headers="headers" :items="visitorsList" searchPlaceholder="Search visitors by ID, name, or unit...">
-      <!-- Pass ID -->
+      
       <template #item-passId="{ item }">
         <span class="font-monospace fw-bold text-primary">{{ item.passId }}</span>
       </template>
 
-      <!-- Unit Details -->
+      
       <template #item-unitDetails="{ item }">
         <div class="text-start">
           <span class="text-dark fw-semibold d-block" style="font-size: 0.85rem;">{{ item.propertyName }}</span>
@@ -80,7 +80,7 @@ const handleCheckout = (visitorId) => {
         </div>
       </template>
 
-      <!-- Status -->
+      
       <template #item-status="{ item }">
         <span :class="['badge rounded-pill px-3 py-1.5 fw-semibold', 
           item.status === 'Checked In' ? 'bg-primary-subtle text-primary' : 'bg-secondary-subtle text-secondary']">
@@ -88,12 +88,12 @@ const handleCheckout = (visitorId) => {
         </span>
       </template>
 
-      <!-- Check Out Date -->
+      
       <template #item-checkOut="{ item }">
         <span class="text-secondary">{{ item.checkOut || 'Active' }}</span>
       </template>
 
-      <!-- Action -->
+      
       <template #item-action="{ item }">
         <div class="text-end">
           <button 

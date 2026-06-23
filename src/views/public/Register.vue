@@ -16,12 +16,12 @@ const selectedUnitId = ref('')
 const isSubmitting = ref(false)
 const errorMessage = ref('')
 
-// Watch property to reset selected unit
+
 watch(selectedPropertyId, () => {
   selectedUnitId.value = ''
 })
 
-// Get only properties that have vacant units
+
 const propertiesWithVacancy = computed(() => {
   return rentStore.properties.filter(p => {
     const units = rentStore.units.filter(u => u.propertyId === p.id && u.status === 'Vacant')
@@ -29,7 +29,7 @@ const propertiesWithVacancy = computed(() => {
   })
 })
 
-// Get vacant units inside selected property
+
 const vacantUnitsOfProperty = computed(() => {
   if (!selectedPropertyId.value) return []
   return rentStore.units.filter(u => u.propertyId === selectedPropertyId.value && u.status === 'Vacant')
@@ -44,10 +44,10 @@ const handleRegister = async () => {
   isSubmitting.value = true
   errorMessage.value = ''
   
-  // Simulate delay
+  
   await new Promise(resolve => setTimeout(resolve, 200))
   
-  // Find selected property and unit details
+  
   const prop = rentStore.properties.find(p => p.id === selectedPropertyId.value)
   const unit = rentStore.units.find(u => u.id === selectedUnitId.value)
   
@@ -57,7 +57,7 @@ const handleRegister = async () => {
     return
   }
   
-  // Add tenant and active lease in store
+  
   const tenantData = {
     name: name.value,
     email: email.value,
@@ -70,7 +70,7 @@ const handleRegister = async () => {
   
   const leaseDetails = {
     startDate: new Date().toISOString().split('T')[0],
-    endDate: new Date(new Date().setFullYear(new Date().getFullYear() + 1)).toISOString().split('T')[0], // 1 year lease
+    endDate: new Date(new Date().setFullYear(new Date().getFullYear() + 1)).toISOString().split('T')[0], 
     rentAmount: unit.rent,
     deposit: unit.rent * 2
   }
@@ -78,13 +78,13 @@ const handleRegister = async () => {
   const newTenantId = rentStore.addTenant(tenantData, leaseDetails)
   isSubmitting.value = false
 
-  // Auto login as the registered tenant
+  
   const loginRes = authStore.login(email.value, 'tenant123')
   
   if (loginRes.success) {
     router.push('/tenant/dashboard')
   } else {
-    // Fallback if login state fails
+    
     router.push('/login')
   }
 }
@@ -95,14 +95,14 @@ const handleRegister = async () => {
     <h4 class="fw-bold text-dark text-center mb-1">Create Tenant Account</h4>
     <p class="text-muted text-center small mb-4">Choose an available flat and assign your lease today.</p>
 
-    <!-- Error Alerts -->
+    
     <div v-if="errorMessage" class="alert alert-danger border-0 rounded-3 py-2 px-3 mb-3 small d-flex align-items-center gap-2 animate-fade-in" role="alert">
       <i class="bi bi-exclamation-octagon-fill text-danger fs-6"></i>
       <span class="text-danger">{{ errorMessage }}</span>
     </div>
 
     <form @submit.prevent="handleRegister">
-      <!-- Full Name -->
+      
       <div class="mb-3">
         <label class="form-label small fw-semibold text-secondary mb-1">Full Name</label>
         <div class="position-relative">
@@ -119,7 +119,7 @@ const handleRegister = async () => {
         </div>
       </div>
 
-      <!-- Email -->
+      
       <div class="mb-3">
         <label class="form-label small fw-semibold text-secondary mb-1">Email Address</label>
         <div class="position-relative">
@@ -136,7 +136,7 @@ const handleRegister = async () => {
         </div>
       </div>
 
-      <!-- Phone -->
+      
       <div class="mb-3">
         <label class="form-label small fw-semibold text-secondary mb-1">Phone Number</label>
         <div class="position-relative">
@@ -153,7 +153,7 @@ const handleRegister = async () => {
         </div>
       </div>
 
-      <!-- Property Select -->
+      
       <div class="mb-3">
         <label class="form-label small fw-semibold text-secondary mb-1">Target Property</label>
         <select v-model="selectedPropertyId" class="form-select rounded-pill border-light-subtle" required>
@@ -164,7 +164,7 @@ const handleRegister = async () => {
         </select>
       </div>
 
-      <!-- Unit Select -->
+      
       <div class="mb-4" v-if="selectedPropertyId">
         <label class="form-label small fw-semibold text-secondary mb-1">Available Flat/Unit</label>
         <select v-model="selectedUnitId" class="form-select rounded-pill border-light-subtle" required>
@@ -175,7 +175,7 @@ const handleRegister = async () => {
         </select>
       </div>
 
-      <!-- Password warning info -->
+      
       <div class="alert alert-info border-0 rounded-3 py-2 px-3 mb-4 small">
         <i class="bi bi-info-circle-fill text-info me-1.5 fs-6"></i>
         <span>Demo password will default to: <strong>tenant123</strong></span>

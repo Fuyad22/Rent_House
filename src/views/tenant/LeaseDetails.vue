@@ -27,7 +27,7 @@ const printAgreement = () => {
 
 <template>
   <div class="tenant-lease-details text-start animate-fade-in" v-if="lease">
-    <!-- Header -->
+    
     <div class="d-flex justify-content-between align-items-center mb-4 text-start">
       <div>
         <h3 class="fw-bold text-dark mb-1">My Lease Agreement</h3>
@@ -40,11 +40,11 @@ const printAgreement = () => {
       </div>
     </div>
 
-    <!-- Contract specifications -->
+    
     <div class="row g-4">
       <div class="col-12 col-lg-8">
         <div class="card border-0 shadow-sm rounded-4 p-4 p-md-5 bg-white">
-          <!-- Stamp paper representation top -->
+          
           <div class="border border-warning border-3 p-4 rounded-3 mb-5 text-center bg-light-subtle">
             <h5 class="fw-bold text-uppercase text-warning-emphasis mb-1" style="letter-spacing: 0.1em;">Lease Agreement Contract</h5>
             <small class="text-muted">Government of the People's Republic of Bangladesh</small>
@@ -52,13 +52,13 @@ const printAgreement = () => {
             <span class="fw-bold text-secondary" style="font-size: 0.8rem;">Agreement Ref ID: {{ lease.id }}</span>
           </div>
 
-          <!-- Parties -->
+          
           <h5 class="fw-bold text-dark mb-4">1. Agreement Parties</h5>
           <p class="small text-secondary lh-relaxed mb-4">
             This agreement is entered into on <strong class="text-dark">{{ lease.startDate }}</strong>, by and between the Landlord, represented by <strong>RentHouse Letting Office</strong>, and the Tenant, <strong class="text-dark">{{ lease.tenantName }}</strong>, for the rental property flat detailed in Section 2.
           </p>
 
-          <!-- Premises -->
+          
           <h5 class="fw-bold text-dark mb-4">2. Rental Premises & Terms</h5>
           <div class="row g-4 mb-4">
             <div class="col-12 col-sm-6">
@@ -77,7 +77,7 @@ const printAgreement = () => {
             </div>
           </div>
 
-          <!-- Rental Billing details -->
+          
           <h5 class="fw-bold text-dark mb-4">3. Rent Schedule & Security Deposit</h5>
           <div class="row g-4 mb-4">
             <div class="col-6 col-md-4">
@@ -94,7 +94,7 @@ const printAgreement = () => {
             </div>
           </div>
 
-          <!-- Policies summaries -->
+          
           <h5 class="fw-bold text-dark mb-3">4. Summary of Key Legal Clauses</h5>
           <ul class="list-unstyled d-flex flex-column gap-3 small text-muted">
             <li class="d-flex align-items-start gap-2">
@@ -113,7 +113,7 @@ const printAgreement = () => {
         </div>
       </div>
 
-      <!-- Landlord signatures mockup side column -->
+      
       <div class="col-12 col-lg-4">
         <div class="card border-0 shadow-sm rounded-4 p-4 bg-white text-center">
           <h6 class="fw-bold text-dark mb-4">Official Signatures</h6>
@@ -137,7 +137,7 @@ const printAgreement = () => {
       </div>
     </div>
   </div>
-  <!-- No Active contract state -->
+  
   <div class="py-5 text-center text-muted" v-else>
     <i class="bi bi-exclamation-triangle fs-3 mb-2 d-block"></i>
     Please register or assign a property to view contract specifications.

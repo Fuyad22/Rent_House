@@ -33,7 +33,7 @@ const handlePay = () => {
 
 <template>
   <div class="tenant-payment-history text-start animate-fade-in">
-    <!-- Header -->
+    
     <div class="d-flex justify-content-between align-items-center mb-4 text-start">
       <div>
         <h3 class="fw-bold text-dark mb-1">Rent Payment Ledger</h3>
@@ -46,7 +46,7 @@ const handlePay = () => {
       </div>
     </div>
 
-    <!-- Payments Table -->
+    
     <div class="card border-0 shadow-sm rounded-4 p-4 bg-white">
       <div class="table-responsive">
         <table class="table table-hover align-middle mb-0" style="border: 1px solid #f1f5f9;">
@@ -69,19 +69,19 @@ const handlePay = () => {
               </td>
             </tr>
             <tr v-for="pay in myPayments" :key="pay.id">
-              <!-- Period -->
+              
               <td class="ps-3 py-3 fw-bold text-dark">{{ pay.month }}</td>
               
-              <!-- Amount -->
+              
               <td class="py-3 fw-semibold text-dark">{{ formatRent(pay.amount) }}</td>
               
-              <!-- Due date -->
+              
               <td class="py-3 text-secondary">{{ pay.dueDate }}</td>
               
-              <!-- Payment Date -->
+              
               <td class="py-3 text-secondary">{{ pay.paymentDate || '—' }}</td>
               
-              <!-- Method -->
+              
               <td class="py-3 text-secondary">
                 <span v-if="pay.method" class="badge bg-light text-dark border px-2 py-1.5 fw-medium">
                   {{ pay.method }}
@@ -89,7 +89,7 @@ const handlePay = () => {
                 <span v-else>—</span>
               </td>
               
-              <!-- Status -->
+              
               <td class="py-3 text-center">
                 <span :class="['badge rounded-pill px-3 py-1.5 fw-semibold', 
                   pay.status === 'Paid' ? 'bg-success-subtle text-success' : 'bg-danger-subtle text-danger']">
@@ -97,7 +97,7 @@ const handlePay = () => {
                 </span>
               </td>
               
-              <!-- Action -->
+              
               <td class="py-3 pe-3 text-end">
                 <button 
                   v-if="pay.status === 'Paid'"

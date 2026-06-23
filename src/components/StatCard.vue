@@ -14,7 +14,7 @@ const props = defineProps({
   },
   theme: {
     type: String,
-    default: 'primary' // 'primary', 'success', 'warning', 'danger', 'info'
+    default: 'primary' 
   },
   trend: {
     type: String,
@@ -33,7 +33,7 @@ const props = defineProps({
 
 <template>
   <div class="card premium-card border-0 shadow-sm p-3 h-100 position-relative overflow-hidden">
-    <!-- Subtitle Theme Colored Border line -->
+    
     <div :class="`bg-${theme} position-absolute top-0 start-0 h-100`" style="width: 4px;"></div>
     
     <div class="d-flex align-items-center justify-content-between">
@@ -43,7 +43,7 @@ const props = defineProps({
         </span>
         <h3 class="fw-bold mb-1 text-dark">{{ value }}</h3>
         
-        <!-- Trend element -->
+        
         <div v-if="trend" class="d-flex align-items-center mt-2 gap-1.5">
           <span :class="['stat-trend', trendUp ? 'up' : 'down']">
             <i :class="trendUp ? 'bi bi-arrow-up-short' : 'bi bi-arrow-down-short'"></i>
@@ -53,7 +53,7 @@ const props = defineProps({
         </div>
       </div>
 
-      <!-- Icon Wrapper -->
+      
       <div :class="`bg-${theme}-subtle text-${theme} rounded-3 p-3 d-flex align-items-center justify-content-center`" style="width: 52px; height: 52px;">
         <i :class="['bi', icon, 'fs-3']"></i>
       </div>

@@ -8,11 +8,11 @@ const rentStore = useRentStore()
 
 const currentUser = computed(() => authStore.currentUser)
 
-// Local state
+
 const visitorName = ref('')
 const visitorPhone = ref('')
 const visitPurpose = ref('Social Visit')
-const activePass = ref(null) // Stores the last generated pass
+const activePass = ref(null) 
 
 const myVisitors = computed(() => {
   if (!currentUser.value) return []
@@ -41,7 +41,7 @@ const handleRegisterVisitor = () => {
   
   const generatedPassId = rentStore.addVisitor(visitorObj)
   
-  // Set active pass for display
+  
   activePass.value = {
     passId: generatedPassId,
     name: visitorName.value,
@@ -52,7 +52,7 @@ const handleRegisterVisitor = () => {
     checkIn: new Date().toLocaleString()
   }
   
-  // Reset form
+  
   visitorName.value = ''
   visitorPhone.value = ''
   visitPurpose.value = 'Social Visit'
@@ -67,14 +67,14 @@ const printPass = () => {
 
 <template>
   <div class="tenant-visitor-register text-start animate-fade-in">
-    <!-- Header -->
+    
     <div class="mb-4">
       <h3 class="fw-bold text-dark mb-1">Visitor Pass Registration</h3>
       <p class="text-muted small mb-0">Pre-register your guests, relatives, or delivery personnel and generate dynamic QR entry passes.</p>
     </div>
 
     <div class="row g-4">
-      <!-- Registration Form -->
+      
       <div class="col-12 col-lg-5">
         <div class="card border-0 shadow-sm rounded-4 p-4 bg-white">
           <h5 class="fw-bold text-dark mb-4">Register New Guest</h5>
@@ -103,7 +103,7 @@ const printPass = () => {
         </div>
       </div>
 
-      <!-- Visitor Pass Card Display -->
+      
       <div class="col-12 col-lg-7">
         <div class="card border-0 shadow-sm rounded-4 p-4 bg-white h-100 d-flex flex-column align-items-center justify-content-center text-center">
           <div v-if="!activePass" class="text-muted py-5">
@@ -113,7 +113,7 @@ const printPass = () => {
           
           <div v-else class="w-100 animate-fade-in" style="max-width: 380px;">
             <div class="card border-0 shadow rounded-4 overflow-hidden text-start print-card" style="border: 2px solid #e2e8f0 !important;">
-              <!-- Header -->
+              
               <div class="p-3 bg-dark text-white d-flex justify-content-between align-items-center">
                 <div class="d-flex align-items-center gap-2">
                   <i class="bi bi-house-heart-fill text-primary fs-5"></i>
@@ -123,9 +123,9 @@ const printPass = () => {
               </div>
               
               <div class="card-body p-4 text-center">
-                <!-- QR Code Box -->
+                
                 <div class="d-inline-block p-3 bg-light border rounded-4 mb-3 position-relative">
-                  <!-- Simulated Premium QR Code using nested flexboxes and symbols -->
+                  
                   <div class="d-flex flex-wrap justify-content-center align-items-center bg-white border border-secondary border-opacity-10 rounded-2" style="width: 130px; height: 130px; padding: 6px;">
                     <i class="bi bi-qr-code text-dark display-4 mb-0" style="font-size: 5rem;"></i>
                   </div>
@@ -134,7 +134,7 @@ const printPass = () => {
                 <h4 class="fw-extrabold text-dark mb-1 font-monospace">{{ activePass.passId }}</h4>
                 <span class="badge bg-primary-subtle text-primary rounded-pill px-3 py-1 mb-4 fw-semibold" style="font-size: 0.75rem;">Checked In</span>
 
-                <!-- Info Table -->
+                
                 <div class="text-start border-top pt-3" style="font-size: 0.825rem;">
                   <div class="row g-2 mb-2">
                     <div class="col-5 text-muted">Visitor Name:</div>
@@ -159,7 +159,7 @@ const printPass = () => {
                 </div>
               </div>
               
-              <!-- Footer instructions -->
+              
               <div class="p-3 bg-light text-center border-top text-muted font-monospace" style="font-size: 0.65rem;">
                 SCAN QR AT ENTRANCE FOR AUTOMATED LOGGING
               </div>
@@ -173,7 +173,7 @@ const printPass = () => {
       </div>
     </div>
 
-    <!-- History list -->
+    
     <div class="card border-0 shadow-sm rounded-4 p-4 bg-white mt-4 text-start">
       <h5 class="fw-bold text-dark mb-4">My Guest Entry History</h5>
       

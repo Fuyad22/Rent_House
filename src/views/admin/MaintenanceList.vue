@@ -4,21 +4,21 @@ import { useRentStore } from '@/store/rentStore'
 
 const rentStore = useRentStore()
 
-// Filter Tab State
-const activeTab = ref('All') // 'All', 'Pending', 'In Progress', 'Resolved'
 
-// Filter Tickets based on tab selection
+const activeTab = ref('All') 
+
+
 const filteredTickets = computed(() => {
   if (activeTab.value === 'All') return rentStore.maintenance
   return rentStore.maintenance.filter(m => m.status === activeTab.value)
 })
 
-// Status toggle handler
+
 const updateStatus = (ticketId, status) => {
   rentStore.updateMaintenanceStatus(ticketId, status)
 }
 
-// Staff assignee handler
+
 const updateAssignee = (ticketId, event) => {
   const staff = event.target.value
   rentStore.updateMaintenanceStatus(ticketId, null, staff)
@@ -27,13 +27,13 @@ const updateAssignee = (ticketId, event) => {
 
 <template>
   <div class="admin-maintenance-list text-start">
-    <!-- Header -->
+    
     <div class="mb-4">
       <h3 class="fw-bold text-dark mb-1">Maintenance Requests</h3>
       <p class="text-muted small mb-0">Reconcile property complaints, assign repair dispatch crews, and track active tickets.</p>
     </div>
 
-    <!-- Filter Tabs Row -->
+    
     <div class="card border-0 shadow-sm rounded-4 p-3 bg-white mb-4">
       <div class="d-flex flex-wrap gap-2">
         <button 
@@ -51,18 +51,18 @@ const updateAssignee = (ticketId, event) => {
       </div>
     </div>
 
-    <!-- Empty State -->
+    
     <div v-if="filteredTickets.length === 0" class="card border-0 shadow-sm p-5 text-center rounded-4 bg-white">
       <i class="bi bi-tools text-muted display-4 mb-3"></i>
       <h5 class="fw-bold text-dark">No Maintenance Tickets</h5>
       <p class="text-muted small mb-0">All building flats are in working condition for this category filter.</p>
     </div>
 
-    <!-- Tickets Grid -->
+    
     <div class="row g-4" v-else>
       <div v-for="ticket in filteredTickets" :key="ticket.id" class="col-12 col-md-6 col-xxl-4 animate-fade-in">
         <div class="card border-0 shadow-sm rounded-4 p-4 bg-white h-100 position-relative">
-          <!-- Priority Tag -->
+          
           <span :class="['position-absolute top-4 end-4 badge rounded-pill px-3 py-1.5 fw-semibold', 
             ticket.priority === 'High' ? 'bg-danger-subtle text-danger' : 
             ticket.priority === 'Medium' ? 'bg-warning-subtle text-warning' : 'bg-secondary-subtle text-secondary']" style="font-size: 0.725rem;">
@@ -81,9 +81,9 @@ const updateAssignee = (ticketId, event) => {
 
           <hr class="my-3 opacity-25">
 
-          <!-- Action & Assignment Row -->
+          
           <div class="row g-3">
-            <!-- Dispatch Assignment -->
+            
             <div class="col-6">
               <label class="form-label fw-semibold text-secondary mb-1" style="font-size: 0.725rem;">Assignee Crew</label>
               <input 
@@ -95,7 +95,7 @@ const updateAssignee = (ticketId, event) => {
               >
             </div>
 
-            <!-- Status Trigger -->
+            
             <div class="col-6">
               <label class="form-label fw-semibold text-secondary mb-1" style="font-size: 0.725rem;">Resolve Stage</label>
               <select 

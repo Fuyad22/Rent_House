@@ -10,7 +10,7 @@ const rentStore = useRentStore()
 
 const currentUser = computed(() => authStore.currentUser)
 
-// Find outstanding payment
+
 const outstandingPayment = computed(() => {
   if (!currentUser.value) return null
   const myPays = rentStore.getPaymentsByTenantId(currentUser.value.id)
@@ -19,7 +19,7 @@ const outstandingPayment = computed(() => {
 
 const selectedMethod = ref('bKash')
 
-// Late Fee and Partial Payment States
+
 const isPastDue = computed(() => {
   if (!outstandingPayment.value) return false
   return new Date(outstandingPayment.value.dueDate) < new Date()
@@ -35,9 +35,9 @@ const totalOutstanding = computed(() => {
 const isPartialPay = ref(false)
 const customAmount = ref(0)
 
-// Modal Checkout Gateway State
+
 const showCheckoutModal = ref(false)
-const gatewayStep = ref(1) // 1 = Phone Input, 2 = OTP verification, 3 = PIN / Card info
+const gatewayStep = ref(1) 
 const inputPhone = ref('')
 const inputOTP = ref('')
 const inputPIN = ref('')
@@ -72,20 +72,20 @@ const closeCheckout = () => {
 const handleNextStep = () => {
   if (gatewayStep.value === 1) {
     if (selectedMethod.value === 'Card') {
-      gatewayStep.value = 3 // Cards proceed directly to payment details
+      gatewayStep.value = 3 
     } else {
       if (!inputPhone.value) {
         alert('Please enter your mobile wallet number!')
         return
       }
-      gatewayStep.value = 2 // Move to OTP
+      gatewayStep.value = 2 
     }
   } else if (gatewayStep.value === 2) {
     if (!inputOTP.value) {
       alert('Please enter verification OTP code!')
       return
     }
-    gatewayStep.value = 3 // Move to PIN
+    gatewayStep.value = 3 
   }
 }
 
@@ -104,10 +104,10 @@ const handleFinalizePayment = async () => {
 
   isProcessing.value = true
   
-  // Simulate payment processing (600ms)
+  
   await new Promise(resolve => setTimeout(resolve, 600))
   
-  // Record payment in Store
+  
   const amountPaid = isPartialPay.value ? customAmount.value : null
   rentStore.recordPayment(outstandingPayment.value.id, selectedMethod.value, amountPaid, lateFee.value)
   
@@ -127,16 +127,16 @@ const formatRent = (val) => {
 
 <template>
   <div class="tenant-pay-rent text-start animate-fade-in">
-    <!-- Header -->
+    
     <div class="mb-4">
       <h3 class="fw-bold text-dark mb-1">Pay Monthly Rent</h3>
       <p class="text-muted small mb-0">Pay your rental invoice instantly using local payment channels.</p>
     </div>
 
-    <!-- Outstanding Bill Summary -->
+    
     <div class="row g-4 justify-content-center">
       <div class="col-12 col-md-10 col-lg-8">
-        <!-- If fully paid -->
+        
         <div v-if="!outstandingPayment" class="card border-0 shadow-sm p-5 text-center rounded-4 bg-white animate-fade-in">
           <i class="bi bi-patch-check-fill text-success display-2 mb-3"></i>
           <h4 class="fw-bold text-dark">No Pending Invoices</h4>
@@ -148,7 +148,7 @@ const formatRent = (val) => {
           </router-link>
         </div>
 
-        <!-- Billing Invoice Card -->
+        
         <div v-else class="card border-0 shadow-sm rounded-4 overflow-hidden bg-white">
           <div class="card-header bg-primary text-white py-3.5 px-4 d-flex justify-content-between align-items-center">
             <span class="fw-bold"><i class="bi bi-receipt me-1.5"></i> Rent Invoice</span>
@@ -167,7 +167,7 @@ const formatRent = (val) => {
               </div>
             </div>
 
-            <!-- Detailed Invoice breakdown with Late Fee & Partial Payments -->
+            
             <div class="p-4 bg-light rounded-4 mb-5 border-start border-primary border-4 text-start animate-fade-in">
               <div class="d-flex justify-content-between mb-2">
                 <span class="text-muted">Base Monthly Rent:</span>
@@ -182,7 +182,7 @@ const formatRent = (val) => {
                 <strong class="text-primary fs-5">{{ formatRent(totalOutstanding) }}</strong>
               </div>
 
-              <!-- Partial payment inputs -->
+              
               <div class="border-top pt-3">
                 <div class="form-check form-switch mb-3">
                   <input class="form-check-input" type="checkbox" role="switch" id="partialPaySwitch" v-model="isPartialPay" @change="customAmount = isPartialPay ? totalOutstanding : 0">
@@ -196,10 +196,10 @@ const formatRent = (val) => {
               </div>
             </div>
 
-            <!-- Selection of gateway -->
+            
             <h6 class="fw-bold text-dark mb-3 text-start">Select Payment Method</h6>
             <div class="d-flex flex-column gap-3 mb-5">
-              <!-- bKash -->
+              
               <label class="d-flex align-items-center justify-content-between p-3 border rounded-3 cursor-pointer" :class="{'border-primary bg-primary-light-subtle': selectedMethod === 'bKash'}">
                 <div class="d-flex align-items-center gap-3">
                   <input type="radio" v-model="selectedMethod" value="bKash" class="form-check-input mb-0">
@@ -211,7 +211,7 @@ const formatRent = (val) => {
                 <span class="text-pink fw-extrabold" style="font-family: sans-serif; color: #d12053;">bKash</span>
               </label>
 
-              <!-- Nagad -->
+              
               <label class="d-flex align-items-center justify-content-between p-3 border rounded-3 cursor-pointer" :class="{'border-primary bg-primary-light-subtle': selectedMethod === 'Nagad'}">
                 <div class="d-flex align-items-center gap-3">
                   <input type="radio" v-model="selectedMethod" value="Nagad" class="form-check-input mb-0">
@@ -223,7 +223,7 @@ const formatRent = (val) => {
                 <span class="text-orange fw-extrabold" style="font-family: sans-serif; color: #f26822;">Nagad</span>
               </label>
 
-              <!-- Card -->
+              
               <label class="d-flex align-items-center justify-content-between p-3 border rounded-3 cursor-pointer" :class="{'border-primary bg-primary-light-subtle': selectedMethod === 'Card'}">
                 <div class="d-flex align-items-center gap-3">
                   <input type="radio" v-model="selectedMethod" value="Card" class="form-check-input mb-0">
@@ -238,7 +238,7 @@ const formatRent = (val) => {
               </label>
             </div>
 
-            <!-- Proceed -->
+            
             <button @click="openCheckout" class="btn btn-primary w-100 rounded-pill py-3 fw-bold btn-glow-primary">
               Proceed to Checkout
             </button>
@@ -247,11 +247,11 @@ const formatRent = (val) => {
       </div>
     </div>
 
-    <!-- MOCK PAYMENTS CHECKOUT GATEWAYS OVERLAY MODAL -->
+    
     <div v-if="showCheckoutModal" class="modal-backdrop fade show" style="z-index: 1040;"></div>
     <div v-if="showCheckoutModal" class="modal fade show d-block" style="z-index: 1050;" tabindex="-1" role="dialog">
       <div class="modal-dialog modal-sm modal-dialog-centered" role="document" style="max-width: 360px;">
-        <!-- bkash style modal -->
+        
         <div v-if="selectedMethod === 'bKash'" class="modal-content border-0 rounded-3 text-center" style="background-color: #d12053; color: white;">
           <div class="py-4 px-3 text-center position-relative">
             <span class="d-block fw-extrabold fs-3">bKash</span>
@@ -264,7 +264,7 @@ const formatRent = (val) => {
               <strong class="text-dark">{{ formatRent(isPartialPay ? customAmount : totalOutstanding) }}</strong>
             </div>
 
-            <!-- Step 1: Phone -->
+            
             <div v-if="gatewayStep === 1">
               <label class="form-label small fw-semibold text-secondary">Your bKash Account Number</label>
               <input v-model="inputPhone" type="tel" class="form-control rounded ps-3 py-2 border-secondary mb-3" placeholder="017XXXXXXXX" required>
@@ -272,7 +272,7 @@ const formatRent = (val) => {
               <button @click="handleNextStep" class="btn btn-secondary w-100 py-2 mt-2" style="background-color: #d12053; border-color: #d12053; color: white;">Proceed</button>
             </div>
 
-            <!-- Step 2: OTP -->
+            
             <div v-if="gatewayStep === 2">
               <label class="form-label small fw-semibold text-secondary">Verification Code (OTP)</label>
               <input v-model="inputOTP" type="text" class="form-control rounded ps-3 py-2 border-secondary mb-3" placeholder="Enter 6 digit OTP" required>
@@ -280,7 +280,7 @@ const formatRent = (val) => {
               <button @click="handleNextStep" class="btn btn-secondary w-100 py-2 mt-2" style="background-color: #d12053; border-color: #d12053; color: white;">Verify OTP</button>
             </div>
 
-            <!-- Step 3: PIN -->
+            
             <div v-if="gatewayStep === 3">
               <label class="form-label small fw-semibold text-secondary">Enter Wallet PIN</label>
               <input v-model="inputPIN" type="password" class="form-control rounded ps-3 py-2 border-secondary mb-3" placeholder="••••" maxlength="5" required>
@@ -293,7 +293,7 @@ const formatRent = (val) => {
           </div>
         </div>
 
-        <!-- nagad style modal -->
+        
         <div v-else-if="selectedMethod === 'Nagad'" class="modal-content border-0 rounded-3 text-center" style="background-color: #f26822; color: white;">
           <div class="py-4 px-3 text-center position-relative">
             <span class="d-block fw-extrabold fs-3">Nagad</span>
@@ -306,21 +306,21 @@ const formatRent = (val) => {
               <strong class="text-dark">{{ formatRent(isPartialPay ? customAmount : totalOutstanding) }}</strong>
             </div>
 
-            <!-- Step 1: Phone -->
+            
             <div v-if="gatewayStep === 1">
               <label class="form-label small fw-semibold text-secondary">Your Nagad Mobile Number</label>
               <input v-model="inputPhone" type="tel" class="form-control rounded ps-3 py-2 border-secondary mb-3" placeholder="017XXXXXXXX" required>
               <button @click="handleNextStep" class="btn btn-secondary w-100 py-2 mt-2" style="background-color: #f26822; border-color: #f26822; color: white;">Proceed</button>
             </div>
 
-            <!-- Step 2: OTP -->
+            
             <div v-if="gatewayStep === 2">
               <label class="form-label small fw-semibold text-secondary">Verification Code (OTP)</label>
               <input v-model="inputOTP" type="text" class="form-control rounded ps-3 py-2 border-secondary mb-3" placeholder="Enter OTP code" required>
               <button @click="handleNextStep" class="btn btn-secondary w-100 py-2 mt-2" style="background-color: #f26822; border-color: #f26822; color: white;">Verify OTP</button>
             </div>
 
-            <!-- Step 3: PIN -->
+            
             <div v-if="gatewayStep === 3">
               <label class="form-label small fw-semibold text-secondary">Enter Nagad PIN</label>
               <input v-model="inputPIN" type="password" class="form-control rounded ps-3 py-2 border-secondary mb-3" placeholder="••••" maxlength="4" required>
@@ -332,7 +332,7 @@ const formatRent = (val) => {
           </div>
         </div>
 
-        <!-- cards style modal -->
+        
         <div v-else class="modal-content border-0 rounded-4 text-start">
           <div class="modal-header border-bottom py-3 px-4">
             <h5 class="modal-title fw-bold text-dark"><i class="bi bi-credit-card me-1.5"></i> Secure Checkout</h5>

@@ -2,7 +2,7 @@
   <footer class="bg-dark text-white py-5 mt-auto border-top border-secondary">
     <div class="container">
       <div class="row g-4">
-        <!-- Logo and About -->
+        
         <div class="col-12 col-md-4">
           <h4 class="fw-bold text-primary mb-3">
             <i class="bi bi-house-heart-fill me-2 text-primary"></i>
@@ -19,7 +19,7 @@
           </div>
         </div>
 
-        <!-- Quick Links -->
+        
         <div class="col-6 col-md-2 offset-md-1">
           <h6 class="text-uppercase fw-bold text-white mb-3 small">Explore</h6>
           <ul class="list-unstyled d-flex flex-column gap-2 small">
@@ -30,7 +30,7 @@
           </ul>
         </div>
 
-        <!-- Portals -->
+        
         <div class="col-6 col-md-2">
           <h6 class="text-uppercase fw-bold text-white mb-3 small">Users Portal</h6>
           <ul class="list-unstyled d-flex flex-column gap-2 small">
@@ -40,7 +40,7 @@
           </ul>
         </div>
 
-        <!-- Contact Info -->
+        
         <div class="col-12 col-md-3">
           <h6 class="text-uppercase fw-bold text-white mb-3 small">University Support</h6>
           <ul class="list-unstyled d-flex flex-column gap-2 small text-white opacity-75">

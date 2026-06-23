@@ -43,15 +43,15 @@ const handleTerminate = (leaseId) => {
 
 <template>
   <div class="admin-lease-list">
-    <!-- Header -->
+    
     <div class="mb-4 text-start">
       <h3 class="fw-bold text-dark mb-1">Lease Agreements</h3>
       <p class="text-muted small mb-0">Track contractual dates, security deposit ledgers, and terminate active tenancies.</p>
     </div>
 
-    <!-- Data Table -->
+    
     <DataTable :headers="headers" :items="leases" searchPlaceholder="Search leases...">
-      <!-- Property Flat -->
+      
       <template #item-propertyName="{ item }">
         <div class="text-start">
           <span class="fw-semibold text-dark d-block" style="font-size: 0.9rem;">{{ item.propertyName }}</span>
@@ -59,17 +59,17 @@ const handleTerminate = (leaseId) => {
         </div>
       </template>
 
-      <!-- Rent -->
+      
       <template #item-rentAmount="{ item }">
         <span class="fw-bold text-dark">{{ formatRent(item.rentAmount) }}</span>
       </template>
 
-      <!-- Deposit -->
+      
       <template #item-deposit="{ item }">
         <span class="text-secondary">{{ formatRent(item.deposit) }}</span>
       </template>
 
-      <!-- Status -->
+      
       <template #item-status="{ item }">
         <span :class="['badge rounded-pill px-3 py-1.5 fw-semibold', 
           item.status === 'Active' ? 'bg-success-subtle text-success' : 'bg-danger-subtle text-danger']">
@@ -77,7 +77,7 @@ const handleTerminate = (leaseId) => {
         </span>
       </template>
 
-      <!-- Action -->
+      
       <template #item-action="{ item }">
         <div class="text-end">
           <button 

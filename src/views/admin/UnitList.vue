@@ -26,7 +26,7 @@ const units = computed(() => {
   })
 })
 
-// Format BDT currency
+
 const formatRent = (val) => {
   return new Intl.NumberFormat('bn-BD', { style: 'currency', currency: 'BDT', maximumFractionDigits: 0 })
     .format(val)
@@ -34,7 +34,7 @@ const formatRent = (val) => {
     .trim()
 }
 
-// Assignment Modal State
+
 const showModal = ref(false)
 const selectedUnit = ref(null)
 const tenantName = ref('')
@@ -50,8 +50,8 @@ const openAssignModal = (unit) => {
   tenantEmail.value = ''
   tenantPhone.value = ''
   leaseStart.value = new Date().toISOString().split('T')[0]
-  leaseEnd.value = new Date(new Date().setFullYear(new Date().getFullYear() + 1)).toISOString().split('T')[0] // 1 year
-  deposit.value = unit.rent * 2 // 2 months deposit
+  leaseEnd.value = new Date(new Date().setFullYear(new Date().getFullYear() + 1)).toISOString().split('T')[0] 
+  deposit.value = unit.rent * 2 
   showModal.value = true
 }
 
@@ -87,7 +87,7 @@ const handleAssign = () => {
 
   rentStore.addTenant(newTenant, leaseDetails)
   
-  // Clean up
+  
   closeAssignModal()
   alert('Tenant successfully assigned and lease registered!')
 }
@@ -95,20 +95,20 @@ const handleAssign = () => {
 
 <template>
   <div class="admin-unit-list">
-    <!-- Header -->
+    
     <div class="mb-4 text-start">
       <h3 class="fw-bold text-dark mb-1">Flats & Units Directory</h3>
       <p class="text-muted small mb-0">Overview of individual apartment occupancy, rentals, and direct tenant assignments.</p>
     </div>
 
-    <!-- Data Table -->
+    
     <DataTable :headers="headers" :items="units" searchPlaceholder="Search flats or buildings...">
-      <!-- Rent Slot -->
+      
       <template #item-rent="{ item }">
         <span class="fw-semibold text-dark">{{ formatRent(item.rent) }}</span>
       </template>
 
-      <!-- Status Slot -->
+      
       <template #item-status="{ item }">
         <span :class="['badge rounded-pill px-3 py-1.5 fw-semibold', 
           item.status === 'Vacant' ? 'bg-success-subtle text-success' : 'bg-danger-subtle text-danger']">
@@ -116,12 +116,12 @@ const handleAssign = () => {
         </span>
       </template>
 
-      <!-- Assigned Tenant Slot -->
+      
       <template #item-tenantName="{ item }">
         <span class="fw-medium" :class="item.tenantId ? 'text-dark fw-bold' : 'text-muted'">{{ item.tenantName }}</span>
       </template>
 
-      <!-- Actions slot -->
+      
       <template #item-action="{ item }">
         <div class="text-end">
           <button 
@@ -136,10 +136,10 @@ const handleAssign = () => {
       </template>
     </DataTable>
 
-    <!-- Custom Assign Tenant Modal Backdrop -->
+    
     <div v-if="showModal" class="modal-backdrop fade show" style="z-index: 1040;"></div>
     
-    <!-- Custom Assign Tenant Modal Container -->
+    
     <div v-if="showModal" class="modal fade show d-block" style="z-index: 1050; overflow-y: auto;" tabindex="-1" role="dialog">
       <div class="modal-dialog modal-dialog-centered" role="document">
         <div class="modal-content border-0 rounded-4 shadow-lg text-start">
@@ -155,32 +155,32 @@ const handleAssign = () => {
               <p class="text-muted small mb-4">Register tenant profile details and assign a lease schedule for this flat.</p>
               
               <div class="row g-3">
-                <!-- Name -->
+                
                 <div class="col-12">
                   <label class="form-label fw-semibold small text-muted">Full Name</label>
                   <input v-model="tenantName" type="text" class="form-control rounded-pill border-light-subtle ps-3" placeholder="e.g. Fahim Anjum" required>
                 </div>
-                <!-- Email -->
+                
                 <div class="col-12 col-md-6">
                   <label class="form-label fw-semibold small text-muted">Email Address</label>
                   <input v-model="tenantEmail" type="email" class="form-control rounded-pill border-light-subtle ps-3" placeholder="fahim@gmail.com" required>
                 </div>
-                <!-- Phone -->
+                
                 <div class="col-12 col-md-6">
                   <label class="form-label fw-semibold small text-muted">Phone Number</label>
                   <input v-model="tenantPhone" type="tel" class="form-control rounded-pill border-light-subtle ps-3" placeholder="+880 1711..." required>
                 </div>
-                <!-- Lease Start -->
+                
                 <div class="col-12 col-md-6">
                   <label class="form-label fw-semibold small text-muted">Lease Start Date</label>
                   <input v-model="leaseStart" type="date" class="form-control rounded-pill border-light-subtle ps-3" required>
                 </div>
-                <!-- Lease End -->
+                
                 <div class="col-12 col-md-6">
                   <label class="form-label fw-semibold small text-muted">Lease End Date</label>
                   <input v-model="leaseEnd" type="date" class="form-control rounded-pill border-light-subtle ps-3" required>
                 </div>
-                <!-- Security Deposit -->
+                
                 <div class="col-12">
                   <label class="form-label fw-semibold small text-muted">Security Deposit Amount (৳)</label>
                   <input v-model="deposit" type="number" class="form-control rounded-pill border-light-subtle ps-3" required>

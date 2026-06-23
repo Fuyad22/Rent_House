@@ -13,7 +13,7 @@ const isSidebarCollapsed = ref(false)
 
 const currentUser = computed(() => authStore.currentUser)
 
-// Get notifications specifically targeted to this tenant
+
 const myNotifications = computed(() => {
   if (!currentUser.value) return []
   return rentStore.getNotificationsForTenant(currentUser.value.id)
@@ -42,19 +42,19 @@ const markAllMyNotificationsAsRead = () => {
 
 <template>
   <div class="portal-wrapper">
-    <!-- Sidebar for Tenant -->
+    
     <Sidebar role="tenant" :collapsed="isSidebarCollapsed" />
 
-    <!-- Main Content Panel -->
+    
     <div class="portal-content">
-      <!-- Header -->
+      
       <header class="portal-header shadow-sm bg-white">
         <div class="d-flex align-items-center">
           <button @click="toggleSidebar" class="btn btn-link text-dark p-0 me-3 fs-4" id="tenantSidebarToggle">
             <i :class="isSidebarCollapsed ? 'bi bi-justify' : 'bi bi-justify-left'"></i>
           </button>
           
-          <!-- Quick Tenant Unit Banner -->
+          
           <div class="d-flex flex-column text-start">
             <span class="fw-bold text-dark fs-7 lh-sm">
               {{ currentUser?.propertyName || 'No Property Assigned' }}
@@ -66,7 +66,7 @@ const markAllMyNotificationsAsRead = () => {
         </div>
 
         <div class="d-flex align-items-center gap-3">
-          <!-- Notification Dropdown -->
+          
           <div class="dropdown">
             <button class="btn btn-light rounded-circle position-relative p-2" type="button" data-bs-toggle="dropdown" aria-expanded="false">
               <i class="bi bi-bell-fill fs-5"></i>
@@ -98,7 +98,7 @@ const markAllMyNotificationsAsRead = () => {
             </ul>
           </div>
 
-          <!-- Profile Dropdown -->
+          
           <div class="dropdown">
             <button class="btn btn-link text-decoration-none text-dark d-flex align-items-center gap-2 p-0 dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false">
               <img :src="currentUser?.avatar" alt="Avatar" class="rounded-circle shadow-sm" style="width: 38px; height: 38px; object-fit: cover;">
@@ -130,7 +130,7 @@ const markAllMyNotificationsAsRead = () => {
         </div>
       </header>
 
-      <!-- Main Body -->
+      
       <main class="portal-body">
         <router-view v-slot="{ Component }">
           <transition name="fade-slide" mode="out-in">
@@ -154,7 +154,7 @@ const markAllMyNotificationsAsRead = () => {
   font-size: 0.875rem;
 }
 
-/* Slide fade transitions */
+
 .fade-slide-enter-active,
 .fade-slide-leave-active {
   transition: all 0.2s ease;

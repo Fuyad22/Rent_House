@@ -1,6 +1,6 @@
 import { defineStore } from 'pinia'
 
-// Helper to seed initial data
+
 const initialProperties = [
   {
     id: 'prop-1',
@@ -185,7 +185,7 @@ export const useRentStore = defineStore('rent', {
       localStorage.setItem('rent_settings', JSON.stringify(this.settings))
     },
     
-    // Properties
+    
     addProperty(property) {
       property.id = 'prop-' + Date.now()
       property.availableUnits = property.unitsCount
@@ -204,19 +204,19 @@ export const useRentStore = defineStore('rent', {
     
     deleteProperty(id) {
       this.properties = this.properties.filter(p => p.id !== id)
-      // Cascading logic (ideal for a good university project)
+      
       this.units = this.units.filter(u => u.propertyId !== id)
       this.saveToStorage()
     },
     
-    // Units
+    
     addUnit(unit) {
       unit.id = 'unit-' + Date.now()
       unit.status = 'Vacant'
       unit.tenantId = null
       this.units.push(unit)
       
-      // Update property counts
+      
       const prop = this.properties.find(p => p.id === unit.propertyId)
       if (prop) {
         prop.unitsCount++
@@ -232,7 +232,7 @@ export const useRentStore = defineStore('rent', {
         unit.status = status
         unit.tenantId = tenantId
         
-        // Recalculate property availability
+        
         const prop = this.properties.find(p => p.id === unit.propertyId)
         if (prop) {
           const occupiedCount = this.units.filter(u => u.propertyId === prop.id && u.status === 'Occupied').length
@@ -243,7 +243,7 @@ export const useRentStore = defineStore('rent', {
       }
     },
     
-    // Tenants & Leases
+    
     addTenant(tenant, leaseDetails) {
       const tenantId = 'tenant-' + Date.now()
       const newTenant = {
@@ -254,10 +254,10 @@ export const useRentStore = defineStore('rent', {
       
       this.tenants.push(newTenant)
       
-      // Assign tenant to unit
+      
       this.updateUnitStatus(tenant.unitId, 'Occupied', tenantId)
       
-      // Add Lease Agreement
+      
       const leaseId = 'lease-' + Date.now()
       const newLease = {
         id: leaseId,
@@ -275,7 +275,7 @@ export const useRentStore = defineStore('rent', {
       }
       this.leases.push(newLease)
       
-      // Generate initial rent due for current month
+      
       this.payments.push({
         id: 'pay-' + Date.now(),
         tenantId,
@@ -318,7 +318,7 @@ export const useRentStore = defineStore('rent', {
       }
     },
     
-    // Payments
+    
     recordPayment(paymentId, method, amountPaid = null, lateFee = 0) {
       const pay = this.payments.find(p => p.id === paymentId)
       if (pay) {
@@ -377,7 +377,7 @@ export const useRentStore = defineStore('rent', {
       this.saveToStorage()
     },
     
-    // Maintenance
+    
     addMaintenanceRequest(maint) {
       maint.id = 'maint-' + Date.now()
       maint.status = 'Pending'
@@ -398,7 +398,7 @@ export const useRentStore = defineStore('rent', {
       }
     },
     
-    // Complaints
+    
     addComplaint(comp) {
       comp.id = 'comp-' + Date.now()
       comp.status = 'Pending'
@@ -417,7 +417,7 @@ export const useRentStore = defineStore('rent', {
       }
     },
     
-    // Notifications
+    
     addNotification(notif) {
       notif.id = 'notif-' + Date.now()
       notif.date = new Date().toISOString().split('T')[0]
@@ -434,13 +434,13 @@ export const useRentStore = defineStore('rent', {
       }
     },
     
-    // Settings
+    
     updateSettings(newSettings) {
       this.settings = { ...this.settings, ...newSettings }
       this.saveToStorage()
     },
 
-    // Staff Actions
+    
     addStaff(staffMember) {
       staffMember.id = 'staff-' + Date.now()
       staffMember.status = 'Active'
@@ -481,7 +481,7 @@ export const useRentStore = defineStore('rent', {
       }
     },
     
-    // Visitor Actions
+    
     addVisitor(visitor) {
       visitor.id = 'visit-' + Date.now()
       visitor.checkIn = new Date().toLocaleString()
@@ -503,7 +503,7 @@ export const useRentStore = defineStore('rent', {
       }
     },
     
-    // Activity Log Actions
+    
     logActivity(action, user = 'System') {
       const log = {
         id: 'log-' + Date.now(),

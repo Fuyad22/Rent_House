@@ -8,7 +8,7 @@ const props = defineProps({
   }
 })
 
-// Format currency
+
 const formatRent = (val) => {
   return new Intl.NumberFormat('bn-BD', { style: 'currency', currency: 'BDT', maximumFractionDigits: 0 })
     .format(val)
@@ -19,20 +19,20 @@ const formatRent = (val) => {
 
 <template>
   <div class="card premium-card h-100 overflow-hidden d-flex flex-column animate-fade-in">
-    <!-- Image with hover zoom -->
+    
     <div class="zoom-img-container position-relative" style="height: 200px;">
       <img :src="property.image" :alt="property.name" class="w-100 h-100 object-cover zoom-img">
-      <!-- Property Type Badge -->
+      
       <span class="position-absolute top-3 start-3 badge bg-dark text-white opacity-90 fs-8 fw-semibold px-2.5 py-1.5 rounded-pill shadow-sm">
         {{ property.type }}
       </span>
-      <!-- Rent Rate Badge -->
+      
       <span class="position-absolute bottom-3 end-3 badge bg-primary text-white fs-6 fw-bold px-3 py-2 rounded shadow-sm">
         {{ formatRent(property.rent) }} <small class="fs-8 fw-normal">/mo</small>
       </span>
     </div>
 
-    <!-- Details -->
+    
     <div class="card-body d-flex flex-column p-4">
       <h5 class="card-title fw-bold mb-1 text-dark text-truncate">{{ property.name }}</h5>
       <p class="text-muted small mb-3 d-flex align-items-center gap-1">
@@ -43,7 +43,7 @@ const formatRent = (val) => {
         {{ property.description }}
       </p>
 
-      <!-- Amenities indicators -->
+      
       <div class="d-flex flex-wrap gap-1.5 mb-4 mt-auto">
         <span 
           v-for="amenity in property.amenities.slice(0, 3)" 
@@ -68,7 +68,7 @@ const formatRent = (val) => {
         </span>
       </div>
 
-      <!-- Action -->
+      
       <div class="d-flex gap-2">
         <router-link 
           :to="{ name: 'property-details', params: { id: property.id } }" 

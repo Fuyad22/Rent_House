@@ -55,13 +55,13 @@ const handleSave = () => {
 
 <template>
   <div class="admin-profile text-start animate-fade-in">
-    <!-- Header -->
+    
     <div class="mb-4">
       <h3 class="fw-bold text-dark mb-1">My Account</h3>
       <p class="text-muted small mb-0">Update your profile parameters, login details, and contact numbers.</p>
     </div>
 
-    <!-- Alert success -->
+    
     <div v-if="successMsg" class="alert alert-success border-0 rounded-3 p-3 mb-4 animate-fade-in" role="alert">
       <h6 class="alert-heading fw-bold d-flex align-items-center gap-2 mb-1">
         <i class="bi bi-check-circle-fill text-success fs-5"></i> Profile Saved!
@@ -71,11 +71,11 @@ const handleSave = () => {
       </p>
     </div>
 
-    <!-- Card Wrapper -->
+    
     <div class="card border-0 shadow-sm rounded-4 p-4 p-md-5 bg-white">
       <form @submit.prevent="handleSave">
         <div class="row g-4">
-          <!-- Avatar Preview and Input -->
+          
           <div class="col-12 col-md-3 d-flex flex-column align-items-center justify-content-center border-end border-light pr-md-4">
             <img 
               :src="avatar || 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=150&q=80'" 
@@ -91,10 +91,10 @@ const handleSave = () => {
             </label>
           </div>
 
-          <!-- Fields -->
+          
           <div class="col-12 col-md-9 text-start">
             <div class="row g-3">
-              <!-- Full Name -->
+              
               <div class="col-12 col-md-6">
                 <label class="form-label fw-semibold small text-muted">Full Name</label>
                 <input 
@@ -105,7 +105,7 @@ const handleSave = () => {
                 >
               </div>
 
-              <!-- Email -->
+              
               <div class="col-12 col-md-6">
                 <label class="form-label fw-semibold small text-muted">Email Address</label>
                 <input 
@@ -116,7 +116,7 @@ const handleSave = () => {
                 >
               </div>
 
-              <!-- Phone -->
+              
               <div class="col-12 col-md-6">
                 <label class="form-label fw-semibold small text-muted">Phone Number</label>
                 <input 
@@ -126,7 +126,7 @@ const handleSave = () => {
                 >
               </div>
 
-              <!-- Avatar Link -->
+              
               <div class="col-12">
                 <label class="form-label fw-semibold small text-muted">Avatar Image Link</label>
                 <input 

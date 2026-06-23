@@ -15,21 +15,21 @@ const handleSendMessage = async () => {
   const userText = userInput.value
   userInput.value = ''
   
-  // Add user message
+  
   messages.value.push({
     sender: 'User',
     text: userText,
     time: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
   })
   
-  // Scroll chat
+  
   scrollToBottom()
   
-  // Simulate AI Typing
+  
   isTyping.value = true
   await new Promise(resolve => setTimeout(resolve, 800))
   
-  // Heuristic reply matching
+  
   const textLower = userText.toLowerCase()
   let replyText = "I understand you have a question regarding that. In our RentHouse system, you can manage your profile, view lease details, pay rent, or submit repair requests from the navigation sidebar. If you need urgent human administration help, please use the 'Contact' page."
   
@@ -68,17 +68,17 @@ const scrollToBottom = () => {
 
 <template>
   <div class="tenant-ai-chat animate-fade-in text-start">
-    <!-- Header -->
+    
     <div class="mb-4">
       <h3 class="fw-bold text-dark mb-1">AI Virtual Property Assistant</h3>
       <p class="text-muted small mb-0">Ask queries about your lease contract, payments, repair requests, or visitor passes.</p>
     </div>
 
-    <!-- Chat Console Layout -->
+    
     <div class="row justify-content-center">
       <div class="col-12 col-lg-10 col-xl-9">
         <div class="card border-0 shadow-sm rounded-4 overflow-hidden bg-white d-flex flex-column" style="height: 520px;">
-          <!-- Card Header -->
+          
           <div class="card-header bg-primary text-white py-3 px-4 d-flex align-items-center gap-3">
             <div class="rounded-circle bg-white text-primary d-flex align-items-center justify-content-center" style="width: 40px; height: 40px;">
               <i class="bi bi-robot fs-4"></i>
@@ -89,7 +89,7 @@ const scrollToBottom = () => {
             </div>
           </div>
 
-          <!-- Messages Container -->
+          
           <div ref="chatContainer" class="card-body p-4 flex-grow-1 overflow-y-auto bg-light-subtle d-flex flex-column gap-3">
             <div v-for="(msg, idx) in messages" :key="idx" 
               :class="['d-flex flex-column max-width-75 rounded-4 p-3 shadow-sm text-start', 
@@ -103,14 +103,14 @@ const scrollToBottom = () => {
               </small>
             </div>
 
-            <!-- Typing indicator -->
+            
             <div v-if="isTyping" class="align-self-start bg-white text-dark rounded-4 p-3 shadow-sm border border-light d-flex align-items-center gap-2">
               <span class="spinner-grow spinner-grow-sm text-primary" role="status"></span>
               <small class="text-muted">AI is thinking...</small>
             </div>
           </div>
 
-          <!-- Input Footer -->
+          
           <div class="card-footer bg-white border-top p-3">
             <form @submit.prevent="handleSendMessage" class="d-flex gap-2">
               <input 

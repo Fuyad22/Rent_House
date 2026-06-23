@@ -4,7 +4,7 @@ import { useRentStore } from '@/store/rentStore'
 
 const rentStore = useRentStore()
 
-// 1. Rent Price Recommendation State
+
 const location = ref('Dhanmondi, Dhaka')
 const sizeSqFt = ref(1200)
 const beds = ref(3)
@@ -18,8 +18,8 @@ const recommendedRent = ref(null)
 const recommendationExplanation = ref('')
 
 const calculateRecommendation = () => {
-  // Simple heuristic algorithm mimicking a machine learning linear regression
-  let basePrice = 8 // BDT per sq ft base
+  
+  let basePrice = 8 
   
   if (location.value.includes('Gulshan')) basePrice = 22
   else if (location.value.includes('Banani')) basePrice = 18
@@ -29,10 +29,10 @@ const calculateRecommendation = () => {
   
   let total = sizeSqFt.value * basePrice
   
-  // Bed & bath multiplier
+  
   total += (beds.value * 1500) + (baths.value * 1000)
   
-  // Amenities additions
+  
   if (lift.value) total += 2000
   if (generator.value) total += 1500
   if (parking.value) total += 3000
@@ -45,13 +45,13 @@ const calculateRecommendation = () => {
   ${location.value.includes('Gulshan') || location.value.includes('Banani') ? 'High-demand luxury premium applied.' : 'Residential complex pricing index applied.'}`
 }
 
-// 2. Rent Due / Late Payment Risk Predictor
+
 const delinquencyPredictions = computed(() => {
   return rentStore.tenants.map(tenant => {
     const payments = rentStore.getPaymentsByTenantId(tenant.id)
     const dueCount = payments.filter(p => p.status === 'Due').length
     
-    let riskScore = 15 // Base risk %
+    let riskScore = 15 
     let reason = 'Consistent payment pattern.'
     
     if (dueCount > 0) {
@@ -79,7 +79,7 @@ const delinquencyPredictions = computed(() => {
   }).sort((a, b) => b.riskScore - a.riskScore)
 })
 
-// 3. Vacancy & Expiry Prediction
+
 const vacancyPredictions = computed(() => {
   return rentStore.leases.map(lease => {
     const end = new Date(lease.endDate)
@@ -110,11 +110,11 @@ const vacancyPredictions = computed(() => {
   }).sort((a, b) => b.riskScore - a.riskScore)
 })
 
-// 4. Maintenance Expense Predictions
+
 const forecastedMaintenanceCost = computed(() => {
   const activeTickets = rentStore.maintenance.filter(m => m.status !== 'Resolved').length
-  const baseEstimate = activeTickets * 3500 // average ticket expense 3500 BDT
-  return baseEstimate + 5000 // base overhead
+  const baseEstimate = activeTickets * 3500 
+  return baseEstimate + 5000 
 })
 
 const formatCurrency = (val) => {
@@ -127,15 +127,15 @@ const formatCurrency = (val) => {
 
 <template>
   <div class="admin-ai-tools text-start animate-fade-in">
-    <!-- Header -->
+    
     <div class="mb-4">
       <h3 class="fw-bold text-dark mb-1">AI Predictive Intelligence</h3>
       <p class="text-muted small mb-0">Use artificial intelligence models to recommend rents, predict vacancy risks, and forecast repairs.</p>
     </div>
 
-    <!-- AI Recommendation Engine Form & Display Card -->
+    
     <div class="row g-4 mb-4">
-      <!-- Calculator form -->
+      
       <div class="col-12 col-xl-7">
         <div class="card border-0 shadow-sm rounded-4 p-4 bg-white h-100">
           <h5 class="fw-bold text-dark mb-3"><i class="bi bi-robot text-primary me-2"></i> Rent Price Recommendation Engine</h5>
@@ -193,7 +193,7 @@ const formatCurrency = (val) => {
         </div>
       </div>
 
-      <!-- Recommendation results -->
+      
       <div class="col-12 col-xl-5">
         <div class="card border-0 shadow-sm rounded-4 p-4 bg-white h-100 d-flex flex-column align-items-center justify-content-center text-center">
           <div v-if="!recommendedRent" class="py-5 text-muted">
@@ -220,7 +220,7 @@ const formatCurrency = (val) => {
     </div>
 
     <div class="row g-4">
-      <!-- Delinquency payment risk list -->
+      
       <div class="col-12 col-xl-6">
         <div class="card border-0 shadow-sm rounded-4 p-4 bg-white">
           <h5 class="fw-bold text-dark mb-1"><i class="bi bi-exclamation-triangle text-danger me-2"></i> Rent Delinquency Risk Prediction</h5>
@@ -246,9 +246,9 @@ const formatCurrency = (val) => {
         </div>
       </div>
 
-      <!-- Vacancy Risk list & Cost forecast card -->
+      
       <div class="col-12 col-xl-6 d-flex flex-column gap-4">
-        <!-- Maintenance Cost Forecast Card -->
+        
         <div class="card border-0 shadow-sm rounded-4 p-4 bg-white bg-grid-pattern text-dark bg-light" style="border-left: 5px solid var(--primary-color) !important;">
           <h5 class="fw-bold text-dark mb-1"><i class="bi bi-wallet2 text-primary me-2"></i> Maintenance Expense Prediction</h5>
           <p class="text-muted small mb-3">Predicted next month maintenance costs based on active tickets and weather indexes.</p>
@@ -258,7 +258,7 @@ const formatCurrency = (val) => {
           </div>
         </div>
 
-        <!-- Vacancy Lease Risk -->
+        
         <div class="card border-0 shadow-sm rounded-4 p-4 bg-white flex-grow-1">
           <h5 class="fw-bold text-dark mb-1"><i class="bi bi-door-open text-warning me-2"></i> Tenant Vacancy Risk (Lease Expirations)</h5>
           <p class="text-muted small mb-4">Lease end risk analyzer. Outlines probability of vacancy based on lease end proximity.</p>

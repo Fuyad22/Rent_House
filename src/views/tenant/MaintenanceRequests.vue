@@ -13,7 +13,7 @@ const myTickets = computed(() => {
   return rentStore.getMaintenanceByTenantId(currentUser.value.id)
 })
 
-// New request form state
+
 const showForm = ref(false)
 const title = ref('')
 const category = ref('Plumbing')
@@ -42,7 +42,7 @@ const handleSubmitTicket = () => {
 
   rentStore.addMaintenanceRequest(newTicket)
   
-  // Clean up
+  
   title.value = ''
   category.value = 'Plumbing'
   priority.value = 'Medium'
@@ -58,7 +58,7 @@ const handleSubmitTicket = () => {
 
 <template>
   <div class="tenant-maintenance-requests text-start animate-fade-in">
-    <!-- Header -->
+    
     <div class="d-flex justify-content-between align-items-center mb-4 text-start">
       <div>
         <h3 class="fw-bold text-dark mb-1">Maintenance Board</h3>
@@ -71,7 +71,7 @@ const handleSubmitTicket = () => {
       </div>
     </div>
 
-    <!-- Alert Success -->
+    
     <div v-if="successMsg" class="alert alert-success border-0 rounded-3 p-3 mb-4 animate-fade-in" role="alert">
       <h6 class="alert-heading fw-bold d-flex align-items-center gap-2 mb-1">
         <i class="bi bi-check-circle-fill text-success fs-5"></i> Ticket Logged!
@@ -81,14 +81,14 @@ const handleSubmitTicket = () => {
       </p>
     </div>
 
-    <!-- Ticket Form -->
+    
     <div v-if="showForm" class="card border-0 shadow-sm rounded-4 p-4 p-md-5 bg-white mb-4 animate-fade-in">
       <h5 class="fw-bold text-dark mb-2">Request Repair Dispatch</h5>
       <p class="text-muted small mb-4">Provide details on the flat damage to ensure the correct team resolves it.</p>
 
       <form @submit.prevent="handleSubmitTicket">
         <div class="row g-3">
-          <!-- Title -->
+          
           <div class="col-12 col-md-6">
             <label class="form-label fw-semibold small text-muted">Issue Title</label>
             <input 
@@ -100,7 +100,7 @@ const handleSubmitTicket = () => {
             >
           </div>
 
-          <!-- Category -->
+          
           <div class="col-12 col-md-3">
             <label class="form-label fw-semibold small text-muted">Issue Category</label>
             <select v-model="category" class="form-select rounded-pill border-light-subtle">
@@ -112,7 +112,7 @@ const handleSubmitTicket = () => {
             </select>
           </div>
 
-          <!-- Priority -->
+          
           <div class="col-12 col-md-3">
             <label class="form-label fw-semibold small text-muted">Priority Level</label>
             <select v-model="priority" class="form-select rounded-pill border-light-subtle">
@@ -122,7 +122,7 @@ const handleSubmitTicket = () => {
             </select>
           </div>
 
-          <!-- Description -->
+          
           <div class="col-12">
             <label class="form-label fw-semibold small text-muted">Detailed Description</label>
             <textarea 
@@ -146,7 +146,7 @@ const handleSubmitTicket = () => {
       </form>
     </div>
 
-    <!-- Tickets Logs List -->
+    
     <div class="card border-0 shadow-sm rounded-4 p-4 bg-white" v-else>
       <h5 class="fw-bold text-dark mb-3">Repair Orders History</h5>
       <p class="text-muted small mb-4">Tickets submitted for flat {{ currentUser?.flatNo }} building.</p>
@@ -163,7 +163,7 @@ const handleSubmitTicket = () => {
           class="col-12 col-md-6 animate-fade-in"
         >
           <div class="p-3 border rounded-3 bg-light-subtle position-relative h-100 d-flex flex-column">
-            <!-- Priority Badge -->
+            
             <span :class="['position-absolute top-3 end-3 badge rounded-pill px-2.5 py-1 fw-semibold', 
               ticket.priority === 'High' ? 'bg-danger-subtle text-danger' : 
               ticket.priority === 'Medium' ? 'bg-warning-subtle text-warning' : 'bg-secondary-subtle text-secondary']" style="font-size: 0.65rem;">
@@ -178,7 +178,7 @@ const handleSubmitTicket = () => {
             
             <p class="text-muted small mb-3 text-break">{{ ticket.description }}</p>
             
-            <!-- Ticket Status -->
+            
             <div class="mt-auto pt-2 border-top border-light d-flex justify-content-between align-items-center">
               <span class="small text-muted">Status:</span>
               <span :class="['badge rounded-pill px-3 py-1.5 fw-bold', 

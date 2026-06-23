@@ -18,7 +18,7 @@ export const useAuthStore = defineStore('auth', {
   actions: {
     login(email, password) {
       const rentStore = useRentStore()
-      // Mock Authentication
+      
       if (email === 'admin@renthouse.com' && password === 'admin123') {
         this.user = {
           id: 'admin-1',
@@ -51,7 +51,7 @@ export const useAuthStore = defineStore('auth', {
         return { success: true, role: 'tenant' }
       }
       
-      // Fallback for dynamically registered tenants
+      
       const localTenants = JSON.parse(localStorage.getItem('rent_tenants') || '[]')
       const matchingTenant = localTenants.find(t => t.email.toLowerCase() === email.toLowerCase())
       

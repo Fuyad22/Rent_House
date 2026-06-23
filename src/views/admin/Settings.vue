@@ -40,13 +40,13 @@ const handleSave = () => {
 
 <template>
   <div class="admin-settings text-start animate-fade-in">
-    <!-- Header -->
+    
     <div class="mb-4">
       <h3 class="fw-bold text-dark mb-1">Global Settings</h3>
       <p class="text-muted small mb-0">Configure default currencies, late billing policy fines, and activate mobile wallets.</p>
     </div>
 
-    <!-- Alert success -->
+    
     <div v-if="successMsg" class="alert alert-success border-0 rounded-3 p-3 mb-4 animate-fade-in" role="alert">
       <h6 class="alert-heading fw-bold d-flex align-items-center gap-2 mb-1">
         <i class="bi bi-check-circle-fill text-success fs-5"></i> Settings Locked!
@@ -57,14 +57,14 @@ const handleSave = () => {
     </div>
 
     <div class="row g-4">
-      <!-- Rental Policies Settings -->
+      
       <div class="col-12 col-lg-7">
         <div class="card border-0 shadow-sm rounded-4 p-4 p-md-5 bg-white">
           <h5 class="fw-bold text-dark mb-4">Rental Policies & Invoicing</h5>
 
           <form @submit.prevent="handleSave">
             <div class="row g-3">
-              <!-- Currency -->
+              
               <div class="col-12 col-md-6">
                 <label class="form-label fw-semibold small text-muted">Currency Code Symbol</label>
                 <select v-model="currency" class="form-select rounded-pill border-light-subtle">
@@ -74,7 +74,7 @@ const handleSave = () => {
                 </select>
               </div>
 
-              <!-- Late Fee Fine -->
+              
               <div class="col-12 col-md-6">
                 <label class="form-label fw-semibold small text-muted">Late Payment Fine (Flat Rate)</label>
                 <input 
@@ -85,7 +85,7 @@ const handleSave = () => {
                 >
               </div>
 
-              <!-- Grace period -->
+              
               <div class="col-12 col-md-6">
                 <label class="form-label fw-semibold small text-muted">Grace Period (Days)</label>
                 <input 
@@ -109,7 +109,7 @@ const handleSave = () => {
         </div>
       </div>
 
-      <!-- Payment Gateways Settings -->
+      
       <div class="col-12 col-lg-5">
         <div class="card border-0 shadow-sm rounded-4 p-4 bg-white">
           <h5 class="fw-bold text-dark mb-2">Integrated Gateways</h5>
@@ -159,7 +159,7 @@ const handleSave = () => {
       </div>
     </div>
 
-    <!-- Audit Logs Section -->
+    
     <div class="card border-0 shadow-sm rounded-4 p-4 bg-white mt-4">
       <h5 class="fw-bold text-dark mb-1"><i class="bi bi-shield-check text-success me-2"></i> Security Audit Logs</h5>
       <p class="text-muted small mb-4">Chronological record of system activities, configuration changes, and authorization logs.</p>

@@ -13,7 +13,7 @@ const props = defineProps({
   }
 })
 
-// Navigation menus mapped by role
+
 const adminMenu = [
   { name: 'Dashboard', to: '/admin/dashboard', icon: 'bi-speedometer2' },
   { name: 'Properties', to: '/admin/properties', icon: 'bi-building' },
@@ -53,7 +53,7 @@ const activeMenu = computed(() => {
 
 <template>
   <aside class="portal-sidebar" :class="{ 'collapsed': collapsed }">
-    <!-- Brand Header -->
+    
     <div class="sidebar-brand">
       <router-link :to="role === 'admin' ? '/admin/dashboard' : '/tenant/dashboard'" class="d-flex align-items-center text-white text-decoration-none fw-bold fs-5">
         <i class="bi bi-house-heart-fill text-primary me-2 fs-4"></i>
@@ -61,7 +61,7 @@ const activeMenu = computed(() => {
       </router-link>
     </div>
 
-    <!-- Nav Items -->
+    
     <div class="sidebar-nav">
       <router-link v-for="item in activeMenu" :key="item.to" :to="item.to" class="nav-item-link">
         <i :class="['bi', item.icon]"></i>
@@ -69,7 +69,7 @@ const activeMenu = computed(() => {
       </router-link>
     </div>
 
-    <!-- Small footer element in sidebar -->
+    
     <div class="p-3 border-top border-secondary opacity-25 mt-auto text-center" v-if="!collapsed">
       <small style="font-size: 0.7rem;">RentHouse v1.0.0</small>
     </div>

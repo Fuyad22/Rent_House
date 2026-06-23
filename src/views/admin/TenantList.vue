@@ -19,15 +19,15 @@ const tenants = computed(() => rentStore.tenants)
 
 <template>
   <div class="admin-tenant-list">
-    <!-- Header -->
+    
     <div class="mb-4 text-start">
       <h3 class="fw-bold text-dark mb-1">Tenants Directory</h3>
       <p class="text-muted small mb-0">Database of registered tenants, billing contact cards, and assigned units.</p>
     </div>
 
-    <!-- Data Table -->
+    
     <DataTable :headers="headers" :items="tenants" searchPlaceholder="Search tenants directory...">
-      <!-- Name -->
+      
       <template #item-name="{ item }">
         <div class="d-flex align-items-center gap-2.5">
           <div class="bg-secondary-subtle text-secondary rounded-circle d-flex align-items-center justify-content-center fw-bold" style="width: 38px; height: 38px; font-size: 0.9rem;">
@@ -37,7 +37,7 @@ const tenants = computed(() => rentStore.tenants)
         </div>
       </template>
 
-      <!-- Status -->
+      
       <template #item-status="{ item }">
         <span :class="['badge rounded-pill px-3 py-1.5 fw-semibold', 
           item.status === 'Active' ? 'bg-success-subtle text-success' : 'bg-secondary-subtle text-secondary']">
@@ -45,12 +45,12 @@ const tenants = computed(() => rentStore.tenants)
         </span>
       </template>
 
-      <!-- Property Name -->
+      
       <template #item-propertyName="{ item }">
         <span class="fw-semibold text-dark text-start d-block">{{ item.propertyName }}</span>
       </template>
 
-      <!-- Flat Name -->
+      
       <template #item-unitName="{ item }">
         <span class="badge bg-light text-dark border">{{ item.unitName }}</span>
       </template>

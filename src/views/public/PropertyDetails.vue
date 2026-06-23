@@ -16,17 +16,17 @@ const rentStore = useRentStore()
 
 const property = computed(() => rentStore.getPropertyById(props.id))
 
-// Back navigation
+
 const goBack = () => {
   router.push({ name: 'properties' })
 }
 
-// Get units inside this property
+
 const propertyUnits = computed(() => {
   return rentStore.units.filter(u => u.propertyId === props.id)
 })
 
-// Booking/Application State
+
 const applicantName = ref('')
 const applicantEmail = ref('')
 const applicantPhone = ref('')
@@ -39,10 +39,10 @@ const handleApply = () => {
     return
   }
   
-  // In a real application, this would dispatch to a service. Here we simulate success.
+  
   bookingSuccess.value = true
   
-  // Clear fields
+  
   applicantName.value = ''
   applicantEmail.value = ''
   applicantPhone.value = ''
@@ -53,7 +53,7 @@ const handleApply = () => {
   }, 6000)
 }
 
-// Format currency helper
+
 const formatRent = (val) => {
   return new Intl.NumberFormat('bn-BD', { style: 'currency', currency: 'BDT', maximumFractionDigits: 0 })
     .format(val)
@@ -65,15 +65,15 @@ const formatRent = (val) => {
 <template>
   <div class="property-details-view py-5 bg-light-subtle" v-if="property">
     <div class="container animate-fade-in">
-      <!-- Back Button & Breadcrumbs -->
+      
       <button @click="goBack" class="btn btn-link text-decoration-none text-muted p-0 mb-4">
         <i class="bi bi-arrow-left me-1"></i> Back to Catalog
       </button>
 
       <div class="row g-4">
-        <!-- Main Info and Description Column -->
+        
         <div class="col-12 col-lg-8">
-          <!-- Property Title Block -->
+          
           <div class="mb-4 text-start">
             <span class="badge bg-primary-subtle text-primary border border-primary px-2.5 py-1.5 rounded-pill fw-semibold mb-2">
               {{ property.type }}
@@ -84,12 +84,12 @@ const formatRent = (val) => {
             </p>
           </div>
 
-          <!-- Hero Image Cover -->
+          
           <div class="rounded-4 overflow-hidden shadow-sm mb-4 border" style="height: 400px;">
             <img :src="property.image" :alt="property.name" class="w-100 h-100 object-cover">
           </div>
 
-          <!-- Details / Amenity Grid -->
+          
           <div class="card border-0 shadow-sm rounded-4 p-4 mb-4 bg-white text-start">
             <h5 class="fw-bold text-dark mb-3">Key Details & Amenities</h5>
             <div class="row g-3 mb-4">
@@ -119,13 +119,13 @@ const formatRent = (val) => {
               </div>
             </div>
 
-            <!-- Detailed Description -->
+            
             <h6 class="fw-bold text-dark mb-2">Description</h6>
             <p class="text-muted small mb-4 lh-relaxed">
               {{ property.description }} These premium accommodations come with extensive community amenities and high-speed fiber internet infrastructure. Excellent security protocols ensure safe student tenancy. Ideal location providing short commuting distances to major universities and retail markets.
             </p>
 
-            <!-- Amenities Badges List -->
+            
             <h6 class="fw-bold text-dark mb-3">Facilities Provided</h6>
             <div class="d-flex flex-wrap gap-2">
               <span v-for="amenity in property.amenities" :key="amenity" class="badge bg-light text-dark border px-3 py-2 rounded-pill fw-medium fs-8">
@@ -144,7 +144,7 @@ const formatRent = (val) => {
             </div>
           </div>
 
-          <!-- Units Directory -->
+          
           <div class="card border-0 shadow-sm rounded-4 p-4 bg-white text-start">
             <h5 class="fw-bold text-dark mb-3">Flats Inventory Directory</h5>
             <p class="text-muted small mb-3">Below is a breakdown of individual units inside this building and occupancy.</p>
@@ -168,14 +168,14 @@ const formatRent = (val) => {
           </div>
         </div>
 
-        <!-- Booking/Tour Action Column -->
+        
         <div class="col-12 col-lg-4">
-          <!-- Application Form -->
+          
           <div class="card border-0 shadow-sm rounded-4 p-4 bg-white mb-4 text-start sticky-top" style="top: 100px;">
             <h5 class="fw-bold text-dark mb-2">Book a Tour / Apply</h5>
             <p class="text-muted small mb-4">Submit your coordinates. Our support agent will call back to schedule inspections.</p>
             
-            <!-- Success Message -->
+            
             <div v-if="bookingSuccess" class="alert alert-success border-0 rounded-3 p-3 mb-4 text-start animate-fade-in" role="alert">
               <h6 class="alert-heading fw-bold d-flex align-items-center gap-2 mb-1">
                 <i class="bi bi-check-circle-fill text-success fs-5"></i> Application Filed!
@@ -186,7 +186,7 @@ const formatRent = (val) => {
             </div>
 
             <form @submit.prevent="handleApply">
-              <!-- Name -->
+              
               <div class="mb-3">
                 <label class="form-label fw-semibold small text-muted">Your Name</label>
                 <input 
@@ -198,7 +198,7 @@ const formatRent = (val) => {
                 >
               </div>
 
-              <!-- Email -->
+              
               <div class="mb-3">
                 <label class="form-label fw-semibold small text-muted">Email Address</label>
                 <input 
@@ -210,7 +210,7 @@ const formatRent = (val) => {
                 >
               </div>
 
-              <!-- Phone -->
+              
               <div class="mb-3">
                 <label class="form-label fw-semibold small text-muted">Phone Number</label>
                 <input 
@@ -222,7 +222,7 @@ const formatRent = (val) => {
                 >
               </div>
 
-              <!-- Unit Selector -->
+              
               <div class="mb-4">
                 <label class="form-label fw-semibold small text-muted">Target Flat/Unit</label>
                 <select v-model="selectedUnitId" class="form-select rounded-pill border-light-subtle" required>
@@ -239,7 +239,7 @@ const formatRent = (val) => {
             </form>
           </div>
 
-          <!-- Contact Agent Details -->
+          
           <div class="card border-0 shadow-sm rounded-4 p-4 bg-white text-start">
             <h6 class="fw-bold text-dark mb-3">Property Representative</h6>
             <div class="d-flex align-items-center gap-3 mb-3">
@@ -258,7 +258,7 @@ const formatRent = (val) => {
       </div>
     </div>
   </div>
-  <!-- Loading or Empty state -->
+  
   <div class="py-5 text-center text-muted" v-else>
     <i class="bi bi-exclamation-triangle fs-3 mb-2 d-block"></i>
     Property information not found.
