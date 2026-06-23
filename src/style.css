@@ -1,0 +1,273 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+
+:root {
+  --primary-color: #0D6EFD;
+  --primary-hover: #0b5ed7;
+  --primary-rgb: 13, 110, 253;
+  --secondary-color: #6C757D;
+  --success-color: #198754;
+  --warning-color: #FFC107;
+  --danger-color: #DC3545;
+  --dark-sidebar: #0f172a;
+  --dark-sidebar-hover: #1e293b;
+  --light-bg: #f8fafc;
+  --border-color: #e2e8f0;
+  
+  --font-main: 'Inter', sans-serif;
+  --card-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.05), 0 2px 4px -2px rgb(0 0 0 / 0.05);
+  --card-shadow-lg: 0 20px 25px -5px rgb(0 0 0 / 0.1), 0 8px 10px -6px rgb(0 0 0 / 0.1);
+  --transition-speed: 0.25s;
+}
+
+body {
+  font-family: var(--font-main);
+  background-color: var(--light-bg);
+  color: #1e293b;
+  overflow-x: hidden;
+}
+
+/* Scrollbar styling */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #94a3b8;
+}
+
+/* Sidebar Styling */
+.portal-wrapper {
+  display: flex;
+  min-height: 100vh;
+  width: 100vw;
+}
+
+.portal-sidebar {
+  width: 260px;
+  background-color: var(--dark-sidebar);
+  color: #94a3b8;
+  flex-shrink: 0;
+  transition: all var(--transition-speed) cubic-bezier(0.4, 0, 0.2, 1);
+  display: flex;
+  flex-direction: column;
+  border-right: 1px solid #1e293b;
+  z-index: 100;
+}
+
+.portal-sidebar.collapsed {
+  width: 70px;
+}
+
+.sidebar-brand {
+  height: 70px;
+  display: flex;
+  align-items: center;
+  padding: 0 20px;
+  border-bottom: 1px solid #1e293b;
+  overflow: hidden;
+  white-space: nowrap;
+}
+
+.sidebar-nav {
+  flex-grow: 1;
+  padding: 15px 0;
+  overflow-y: auto;
+}
+
+.nav-item-link {
+  display: flex;
+  align-items: center;
+  padding: 12px 20px;
+  color: #94a3b8;
+  text-decoration: none;
+  transition: all 0.15s ease;
+  border-left: 3px solid transparent;
+  white-space: nowrap;
+}
+
+.nav-item-link:hover {
+  color: #f8fafc;
+  background-color: var(--dark-sidebar-hover);
+}
+
+.nav-item-link.router-link-active {
+  color: #ffffff;
+  background-color: rgba(13, 110, 253, 0.1);
+  border-left-color: var(--primary-color);
+}
+
+.nav-item-link i {
+  font-size: 1.2rem;
+  width: 24px;
+  margin-right: 15px;
+  text-align: center;
+  transition: margin var(--transition-speed);
+}
+
+.portal-sidebar.collapsed .nav-item-link i {
+  margin-right: 0;
+}
+
+.portal-sidebar.collapsed .nav-text,
+.portal-sidebar.collapsed .sidebar-brand-text {
+  display: none;
+}
+
+.portal-content {
+  flex-grow: 1;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.portal-header {
+  height: 70px;
+  background-color: #ffffff;
+  border-bottom: 1px solid var(--border-color);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 24px;
+}
+
+.portal-body {
+  padding: 24px;
+  flex-grow: 1;
+  overflow-y: auto;
+}
+
+/* Premium Visual Elements */
+.premium-card {
+  background: #ffffff;
+  border: 1px solid var(--border-color);
+  border-radius: 12px;
+  box-shadow: var(--card-shadow);
+  transition: all var(--transition-speed) ease;
+}
+
+.premium-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--card-shadow-lg);
+}
+
+.glass-card {
+  background: rgba(255, 255, 255, 0.7);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  border-radius: 16px;
+  box-shadow: var(--card-shadow);
+}
+
+/* Glow effects */
+.btn-glow-primary:hover {
+  box-shadow: 0 0 15px rgba(13, 110, 253, 0.4);
+}
+
+.btn-glow-success:hover {
+  box-shadow: 0 0 15px rgba(25, 135, 84, 0.4);
+}
+
+/* Hero Section Landing Page */
+.hero-section {
+  background: radial-gradient(circle at 10% 20%, rgb(239, 246, 255) 0%, rgb(219, 234, 254) 90%);
+  padding: 100px 0;
+  position: relative;
+  overflow: hidden;
+}
+
+.hero-search-card {
+  margin-top: -50px;
+  z-index: 10;
+  position: relative;
+}
+
+/* Badge styles */
+.badge-pill {
+  border-radius: 50rem;
+  padding: 0.35em 0.8em;
+  font-weight: 500;
+}
+
+/* Utility Animations */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.animate-fade-in {
+  animation: fadeIn 0.4s ease-out forwards;
+}
+
+/* Custom Table Overrides */
+.table-responsive-custom {
+  border-radius: 12px;
+  overflow: hidden;
+  border: 1px solid var(--border-color);
+}
+
+.table-custom th {
+  background-color: #f8fafc;
+  color: #64748b;
+  text-transform: uppercase;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  padding: 16px 20px;
+}
+
+.table-custom td {
+  padding: 16px 20px;
+  vertical-align: middle;
+}
+
+/* Stat Cards Pulse Graphic */
+.stat-trend {
+  font-size: 0.825rem;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+.stat-trend.up {
+  color: var(--success-color);
+}
+.stat-trend.down {
+  color: var(--danger-color);
+}
+
+/* Landing Page property image zoom */
+.zoom-img-container {
+  overflow: hidden;
+  border-radius: 8px;
+}
+.zoom-img {
+  transition: transform 0.5s ease;
+}
+.premium-card:hover .zoom-img {
+  transform: scale(1.08);
+}
+
+/* Disable focus outlines & shadows globally for clean screenshots */
+*:focus,
+*:focus-visible,
+.btn:focus,
+.btn:active,
+.btn-check:focus + .btn,
+.form-control:focus,
+.form-select:focus,
+.nav-link:focus,
+.nav-item-link:focus,
+a:focus {
+  outline: none !important;
+  box-shadow: none !important;
+  border-color: inherit !important;
+}
+
